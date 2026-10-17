@@ -1,12 +1,19 @@
 <?php
-namspace Database\Seeders;
+
+namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
-class DatabaseSeeder extends Seeder;
+
+class DatabaseSeeder extends Seeder
 {
-  public function run(): void
-  {
-     $this->call([
-     //
-     ]);
-  }
+    /**
+     * Urutan pemanggilan mengikuti arah foreign key:
+     * tabel yang dirujuk harus terisi lebih dulu.
+     */
+    public function run(): void
+    {
+        $this->call([
+            //
+        ]);
+    }
 }
