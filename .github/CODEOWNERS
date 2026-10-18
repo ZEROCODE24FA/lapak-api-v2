@@ -33,18 +33,18 @@
 /tests/Feature/Dompet/                          @Moshcanour
 
 # D5 Otorisasi, Audit, dan Kualitas, termasuk seluruh berkas bersama
-/app/Exceptions/                                @akun-sekar
-/app/Http/Concerns/                             @akun-sekar
-/app/Http/Middleware/                           @akun-sekar
-/bootstrap/app.php                              @akun-sekar
-/app/Providers/                                 @akun-sekar
-/routes/api.php                                 @akun-sekar
-/routes/api/sistem.php                          @akun-sekar
-/config/lapak.php                               @akun-sekar
-/composer.json                                  @akun-sekar
-/.github/                                       @akun-sekar
-/docs/KONTRAK-API.md                            @akun-sekar
-/tests/Feature/Sistem/                          @akun-sekar
+/app/Exceptions/                                @ahmaduu02
+/app/Http/Concerns/                             @ahmaduu02
+/app/Http/Middleware/                           @ahmaduu02
+/bootstrap/app.php                              @ahmaduu02
+/app/Providers/                                 @ahmaduu02
+/routes/api.php                                 @ahmaduu02
+/routes/api/sistem.php                          @ahmaduu02
+/config/lapak.php                               @ahmaduu02
+/composer.json                                  @ahmaduu02
+/.github/                                       @ahmaduu02
+/docs/KONTRAK-API.md                            @ahmaduu02
+/tests/Feature/Sistem/                          @ahmaduu02
 
 # Migration dan seeder: pemiliknya ditentukan digit domain pada nama berkas
 /database/migrations/*_1000*.php                @ZEROCODE24FA
