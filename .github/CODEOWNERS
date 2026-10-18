@@ -1,0 +1,55 @@
+# Pemilik berkas otomatis diminta meninjau setiap PR yang menyentuh berkasnya.
+# Berkas ini hanya disunting integrator, pada unggahan pembuka tiap sesi.
+# Ganti @akun-... dengan nama akun GitHub anggota tim Anda.
+
+# D1 Identitas dan Sesi
+/app/Models/Pengguna.php                        @ZEROCODE24FA
+/app/Http/Controllers/RegistrasiController.php  @ZEROCODE24FA
+/routes/api/identitas.php                       @ZEROCODE24FA
+/tests/Feature/Identitas/                       @ZEROCODE24FA
+/config/auth.php                                @ZEROCODE24FA
+
+# D2 Toko dan Katalog
+/app/Models/Toko.php                            @athallahersandikaa
+/app/Models/Kategori.php                        @athallahersandikaa
+/app/Models/Produk.php                          @athallahersandikaa
+/app/Http/Controllers/KatalogController.php     @athallahersandikaa
+/routes/api/katalog.php                         @athallahersandikaa
+/tests/Feature/Katalog/                         @athallahersandikaa
+
+# D3 Keranjang dan Pesanan
+/app/Domain/                                    @Toroosnc
+/app/Models/Keranjang.php                       @Toroosnc
+/app/Models/ButirKeranjang.php                  @Toroosnc
+/app/Services/PenyusunBelanja.php               @Toroosnc
+/routes/api/belanja.php                         @Toroosnc
+/tests/Feature/Belanja/                         @Toroosnc
+
+# D4 Pembayaran dan Saldo
+/app/Models/Dompet.php                          @Moshcanour
+/app/Models/MutasiSaldo.php                     @Moshcanour
+/app/Services/BukuBesar.php                     @Moshcanour
+/app/Console/Commands/PeriksaBuku.php           @Moshcanour
+/tests/Feature/Dompet/                          @Moshcanour
+
+# D5 Otorisasi, Audit, dan Kualitas, termasuk seluruh berkas bersama
+/app/Exceptions/                                @akun-sekar
+/app/Http/Concerns/                             @akun-sekar
+/app/Http/Middleware/                           @akun-sekar
+/bootstrap/app.php                              @akun-sekar
+/app/Providers/                                 @akun-sekar
+/routes/api.php                                 @akun-sekar
+/routes/api/sistem.php                          @akun-sekar
+/config/lapak.php                               @akun-sekar
+/composer.json                                  @akun-sekar
+/.github/                                       @akun-sekar
+/docs/KONTRAK-API.md                            @akun-sekar
+/tests/Feature/Sistem/                          @akun-sekar
+
+# Migration dan seeder: pemiliknya ditentukan digit domain pada nama berkas
+/database/migrations/*_1000*.php                @ZEROCODE24FA
+/database/migrations/*_2000*.php                @athallahersandikaa
+/database/migrations/*_3000*.php                @Toroosnc
+/database/migrations/*_4000*.php                @Moshcanour
+/database/migrations/*_5000*.php                @akun-sekar
+/database/seeders/DatabaseSeeder.php            @akun-sekar
