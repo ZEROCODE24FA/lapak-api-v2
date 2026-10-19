@@ -33,3 +33,6 @@ jobs:
 
     - name: Jalankan Tes
       run: php artisan test
+
+    - name: Buku besar seimbang
+      run: php artisan lapak:periksa-buku
