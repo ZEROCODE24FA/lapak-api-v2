@@ -65,6 +65,11 @@ final readonly class Uang implements JsonSerializable
         return new self(intdiv($this->rupiah * $persen + 50, 100));
     }
 
+    public function rupiah(): int
+    {
+        return $this->rupiah;
+    }
+
     public function sama(self $lain): bool
     {
         return $this->rupiah === $lain->rupiah;

@@ -22,9 +22,9 @@ final class SimulasiBelanjaRequest extends FormRequest
         $batas = config('lapak.belanja');
 
         return [
-            'butir' => ['required', 'array', 'min:1', 'max:' . $batas['butir_maksimum']],
+            'butir' => ['required', 'array', 'min:1', 'max:'.$batas['butir_maksimum']],
             'butir.*.produk_id' => ['required', 'integer', 'min:1', 'distinct'],
-            'butir.*.kuantitas' => ['required', 'integer', 'between:1,' . $batas['kuantitas_maksimum']],
+            'butir.*.kuantitas' => ['required', 'integer', 'between:1,'.$batas['kuantitas_maksimum']],
         ];
     }
 
