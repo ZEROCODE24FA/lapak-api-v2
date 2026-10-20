@@ -8,7 +8,7 @@
 | Kode | Isi | Status |
 |------|-----|--------|
 | B1 | Penanganan galat, health, dan gerbang CI | Selesai (Merged) |
-| B2 | Registrasi pengguna | BELUM ADA DI main |
+| B2 | Registrasi pengguna | Selesai (Merged) |
 | B3 | Katalog publik | Selesai (Merged) |
 | B4 | Keranjang dan simulasi belanja | Selesai (Merged) |
 | B5 | Buku besar dan pemeriksaannya | Selesai (Merged) |
