@@ -42,6 +42,12 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // Guard API Lapak
+        'sesi' => [
+            'driver' => 'sesi',
+            'provider' => 'users',
+        ],
     ],
 
     /*
