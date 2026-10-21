@@ -44,8 +44,9 @@ final class Produk extends Model
     {
         return $this->belongsTo(Kategori::class, 'kategori_id');
     }
-     /** Dipakai LP-5. Relasi toko harus sudah dimuat; mode ketat menolak pemuatan malas. */
-     public function dimilikiOleh(Pengguna $pengguna): bool
+
+    /** Dipakai LP-5. Relasi toko harus sudah dimuat; mode ketat menolak pemuatan malas. */
+    public function dimilikiOleh(Pengguna $pengguna): bool
     {
         return $this->toko->pemilik_id === $pengguna->id;
     }

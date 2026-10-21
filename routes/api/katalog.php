@@ -12,5 +12,5 @@ Route::get('toko/{slug}', [KatalogController::class, 'toko'])->name('toko.show')
 
 // Toko dan produk milik pengguna yang sedang masuk.
 Route::middleware('auth:sesi')->group(function (): void {
-Route::get('toko-saya', [TokoSayaController::class, 'show'])->name('toko-saya.show');
+    Route::get('toko-saya', [TokoSayaController::class, 'show'])->name('toko-saya.show');
 });
