@@ -3,53 +3,73 @@
 # Ganti @akun-... dengan nama akun GitHub anggota tim Anda.
 
 # D1 Identitas dan Sesi
-/app/Models/Pengguna.php                        @ZEROCODE24FA
-/app/Http/Controllers/RegistrasiController.php  @ZEROCODE24FA
-/routes/api/identitas.php                       @ZEROCODE24FA
-/tests/Feature/Identitas/                       @ZEROCODE24FA
-/config/auth.php                                @ZEROCODE24FA
+/app/Models/Pengguna.php                 @ZEROCODE24FA
+/app/Http/Controllers/RegistrasiController.php @ZEROCODE24FA
+/routes/api/identitas.php                @ZEROCODE24FA
+/tests/Feature/Identitas/                @ZEROCODE24FA
+/config/auth.php                         @athallahersandikaa
+/app/Models/Sesi.php                     @athallahersandikaa
+/app/Services/PenerbitSesi.php           @athallahersandikaa
+/app/Services/PemeriksaSesi.php          @athallahersandikaa
+/app/Services/PemeriksaKataSandi.php      @athallahersandikaa
+/app/Http/Controllers/MasukController.php @athallahersandikaa
+/app/Http/Controllers/SesiController.php  @athallahersandikaa
 
 # D2 Toko dan Katalog
-/app/Models/Toko.php                            @athallahersandikaa
-/app/Models/Kategori.php                        @athallahersandikaa
-/app/Models/Produk.php                          @athallahersandikaa
-/app/Http/Controllers/KatalogController.php     @athallahersandikaa
-/routes/api/katalog.php                         @athallahersandikaa
-/tests/Feature/Katalog/                         @athallahersandikaa
+/app/Models/Toko.php                     @athallahersandikaa
+/app/Models/Kategori.php                 @athallahersandikaa
+/app/Models/Produk.php                   @athallahersandikaa
+/app/Http/Controllers/KatalogController.php @athallahersandikaa
+/app/Http/Controllers/TokoSayaController.php @ahmaduu02
+/app/Http/Controllers/ProdukSayaController.php @ahmaduu02
+/routes/api/katalog.php                  @athallahersandikaa
+/tests/Feature/Katalog/                  @athallahersandikaa
 
 # D3 Keranjang dan Pesanan
-/app/Domain/                                    @Toroosnc
-/app/Models/Keranjang.php                       @Toroosnc
-/app/Models/ButirKeranjang.php                  @Toroosnc
-/app/Services/PenyusunBelanja.php               @Toroosnc
-/routes/api/belanja.php                         @Toroosnc
-/tests/Feature/Belanja/                         @Toroosnc
+/app/Domain/                             @Toroosnc
+/app/Models/Keranjang.php                @Toroosnc
+/app/Models/ButirKeranjang.php           @Toroosnc
+/app/Services/PenyusunBelanja.php        @Toroosnc
+/app/Services/LayananKeranjang.php       @bayubp203
+/app/Http/Controllers/KeranjangController.php @bayubp203
+/routes/api/belanja.php                  @Toroosnc
+/tests/Feature/Belanja/                  @Toroosnc
 
 # D4 Pembayaran dan Saldo
-/app/Models/Dompet.php                          @Moshcanour
-/app/Models/MutasiSaldo.php                     @Moshcanour
-/app/Services/BukuBesar.php                     @Moshcanour
-/app/Console/Commands/PeriksaBuku.php           @Moshcanour
-/tests/Feature/Dompet/                          @Moshcanour
+/app/Models/Dompet.php                   @Moshcanour
+/app/Models/MutasiSaldo.php              @Moshcanour
+/app/Services/BukuBesar.php              @Moshcanour
+/app/Console/Commands/PeriksaBuku.php    @Moshcanour
+/app/Http/Controllers/DompetController.php @Toroosnc
+/routes/api/dompet.php                   @Toroosnc
+/tests/Feature/Dompet/                   @Moshcanour
 
 # D5 Otorisasi, Audit, dan Kualitas, termasuk seluruh berkas bersama
-/app/Exceptions/                                @ahmaduu02
-/app/Http/Concerns/                             @ahmaduu02
-/app/Http/Middleware/                           @ahmaduu02
-/bootstrap/app.php                              @ahmaduu02
-/app/Providers/                                 @ahmaduu02
-/routes/api.php                                 @ahmaduu02
-/routes/api/sistem.php                          @ahmaduu02
-/config/lapak.php                               @ahmaduu02
-/composer.json                                  @ahmaduu02
-/.github/                                       @ahmaduu02
-/docs/KONTRAK-API.md                            @ahmaduu02
-/tests/Feature/Sistem/                          @ahmaduu02
+/app/Exceptions/                         @ahmaduu02
+/app/Http/Concerns/                      @ahmaduu02
+/app/Http/Middleware/                    @ahmaduu02
+/bootstrap/app.php                       @ahmaduu02
+/app/Providers/                          @ahmaduu02
+/routes/api.php                          @ahmaduu02
+/routes/api/sistem.php                   @ahmaduu02
+/routes/console.php                      @ZEROCODE24FA
+/tests/TestCase.php                      @ZEROCODE24FA
+/tests/Pest.php                          @ZEROCODE24FA
+/app/Console/Commands/PangkasSesi.php    @ZEROCODE24FA
+/config/lapak.php                        @ahmaduu02
+/composer.json                           @ahmaduu02
+/.github/                                @ahmaduu02
+/docs/KONTRAK-API.md                     @ahmaduu02
+/tests/Feature/Sistem/                   @ahmaduu02
 
 # Migration dan seeder: pemiliknya ditentukan digit domain pada nama berkas
-/database/migrations/*_1000*.php                @ZEROCODE24FA
-/database/migrations/*_2000*.php                @athallahersandikaa
-/database/migrations/*_3000*.php                @Toroosnc
-/database/migrations/*_4000*.php                @Moshcanour
-/database/migrations/*_5000*.php                @akun-sekar
-/database/seeders/DatabaseSeeder.php            @akun-sekar
+/database/migrations/*_1000*.php         @ZEROCODE24FA
+/database/migrations/*_2000*.php         @athallahersandikaa
+/database/migrations/*_3000*.php         @Toroosnc
+/database/migrations/*_4000*.php         @Moshcanour
+/database/migrations/*_5000*.php         @ZEROCODE24FA
+/database/seeders/DatabaseSeeder.php     @ZEROCODE24FA
+
+# Pengecualian. Pada CODEOWNERS, pola yang cocok PALING AKHIR yang menang,
+# jadi pengecualian ditulis di bawah aturan umumnya.
+/app/Domain/Sesi/                        @athallahersandikaa
