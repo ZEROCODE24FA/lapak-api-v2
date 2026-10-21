@@ -23,7 +23,7 @@ final class PenyusunBelanja
      * Memilah butir menjadi yang dapat dihitung dan yang bermasalah, tanpa melempar galat.
      * Dipakai keranjang: isi keranjang bisa menjadi basi, dan membukanya tidak boleh gagal.
      *
-     * @param list<array{produk_id: int, kuantitas: int}> $butir
+     * @param  list<array{produk_id: int, kuantitas: int}>  $butir
      * @return array{0: list<RincianToko>, 1: list<ButirBermasalah>}
      */
     public function pilah(array $butir): array
@@ -84,7 +84,7 @@ final class PenyusunBelanja
      * Versi tegas: satu butir bermasalah menggagalkan seluruhnya.
      * Dipakai simulasi sekarang dan checkout pada Sesi 4.
      *
-     * @param list<array{produk_id: int, kuantitas: int}> $butir
+     * @param  list<array{produk_id: int, kuantitas: int}>  $butir
      * @return list<RincianToko>
      */
     public function susun(array $butir): array
