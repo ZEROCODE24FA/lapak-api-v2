@@ -39,6 +39,11 @@ final class BukuBesar
     /**
      * @return string kelompok mutasi, untuk ditelusuri di kemudian hari
      */
+    public function cariDompetPenjual(Pengguna $penjual): ?Dompet
+    {
+    	return Dompet::query()->where('kode', 'penjual:'.$penjual->id)->first();
+    }
+    	@return
     public function pindahkan(
         Dompet $dari,
         Dompet $ke,
