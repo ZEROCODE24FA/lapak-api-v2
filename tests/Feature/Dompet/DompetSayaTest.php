@@ -26,13 +26,14 @@ it('menolak permintaan tanpa kunci sesi', function () {
 it('menampilkan saldo nol tanpa membuat dompet bagi pengguna tanpa transaksi', function () {
     $this->sebagai(Pengguna::factory()->create())->getJson('/api/v1/dompet')
         ->assertOk()
-it('menampilkan saldo nol tanpa membuat dompet bagi pengguna tanpa transaksi', function () {
-    $this->sebagai(Pengguna::factory()->create())->getJson('/api/v1/dompet')
-        ->assertOk()
-        ->assertExactJson(['sukses' => true, 'meta' => null, 'data' => [
-            'saldo' => ['rupiah' => 0, 'tampilan' => 'Rp 0'],
-            'jumlah_mutasi' => 0,
-        ]]);
+        ->assertExactJson([
+            'sukses' => true,
+            'meta' => null,
+            'data' => [
+                'saldo' => ['rupiah' => 0, 'tampilan' => 'Rp 0'],
+                'jumlah_mutasi' => 0,
+            ],
+        ]);
 
     expect(Dompet::count())->toBe(0);
 });
