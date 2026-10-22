@@ -1,4 +1,3 @@
-// routes/api/dompet.php[cite: 6]
 <?php
 
 use App\Http\Controllers\DompetController;
