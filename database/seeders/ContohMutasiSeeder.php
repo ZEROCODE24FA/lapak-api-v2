@@ -1,6 +1,7 @@
 <?php
 
 // database/seeders/ContohMutasiSeeder.php
+
 namespace Database\Seeders;
 
 use App\Domain\Uang;

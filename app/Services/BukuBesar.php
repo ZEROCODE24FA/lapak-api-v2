@@ -12,9 +12,9 @@ use App\Exceptions\SaldoTidakCukup;
 use App\Models\Dompet;
 use App\Models\MutasiSaldo;
 use App\Models\Pengguna;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\Database\Eloquent\Builder;
 
 /**
  * Satu-satunya pintu perubahan saldo (LP-13).
@@ -34,14 +34,15 @@ final class BukuBesar
 
     public function dompetPenjual(Pengguna $penjual): Dompet
     {
-	return $this->ambilAtauBuat($this->kodePenjual($penjual), JenisDompet::Penjual, $penjual->id);
+        return $this->ambilAtauBuat($this->kodePenjual($penjual), JenisDompet::Penjual, $penjual->id);
     }
 
     /** Hanya membaca. Dipakai pintu GET agar melihat saldo tidak pernah menulis ke basis data. */
     public function cariDompetPenjual(Pengguna $penjual): ?Dompet
     {
-	return Dompet::query()->where('kode', $this->kodePenjual($penjual))->first();
+        return Dompet::query()->where('kode', $this->kodePenjual($penjual))->first();
     }
+
     /**
      * Riwayat mutasi seorang penjual, terbaru lebih dulu. Kosong bila ia belum memiliki dompet.
      *
