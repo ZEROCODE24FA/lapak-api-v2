@@ -87,7 +87,7 @@ it('mengubah hanya kolom yang dikirim, dan hanya pada toko sendiri', function ()
     $this->sebagai($sri)->patchJson('/api/v1/toko-saya', ['ongkir_rupiah' => 15_000, 'status' => 'aktif'])
         ->assertOk()
         ->assertJsonPath('data.nama', 'Batik Bu Sri')
-        ->assertJsonPath('data.ongkir_rupiah', 15_000);
+        ->assertJsonPath('data.ongkir.rupiah', 15_000); 
 
     expect($tokoSri->refresh()->slug)->toBe($tokoSri->slug)
         ->and($tokoLain->refresh()->nama)->toBe('Toko Orang Lain');
