@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace App\Exceptions;
 
@@ -30,7 +30,7 @@ final class PenanganGalatApi
 
     public static function daftarkan(Exceptions $exceptions): void
     {
-        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*'));
+        $exceptions->shouldRenderJsonWhen(fn(Request $request) => $request->is('api/*'));
         $exceptions->render(function (Throwable $galat, Request $request): ?JsonResponse {
             return $request->is('api/*') ? self::ubah($galat) : null;
         });
@@ -39,19 +39,23 @@ final class PenanganGalatApi
     private static function ubah(Throwable $galat): JsonResponse
     {
         return match (true) {
-            $galat instanceof GalatDomain => self::bentuk(
+            $galat instanceof GalatDomain             => self::bentuk(
                 $galat->statusHttp, $galat->kode, $galat->getMessage(), $galat->rincian,
             ),
-            $galat instanceof ValidationException => self::bentuk(
+            $galat instanceof ValidationException     => self::bentuk(
                 422, 'VALIDASI', 'Data yang dikirim tidak memenuhi syarat.', $galat->errors(),
             ),
-            $galat instanceof AuthenticationException => self::bentuk(401, ...self::PESAN_HTTP[401]),
-            $galat instanceof HttpExceptionInterface => self::bentuk(
+            // Header baku RFC 6750: memberi tahu klien bahwa pintu ini meminta kunci Bearer.
+            $galat instanceof AuthenticationException => self::bentuk(401, ...self::PESAN_HTTP[401])
+                ->header('WWW-Authenticate', 'Bearer'),
+            // Header bawaan galat HTTP diteruskan. Tanpa ini Retry-After pada 429 hilang
+            // dan klien tidak tahu berapa lama harus menunggu.
+            $galat instanceof HttpExceptionInterface  => self::bentuk(
                 $galat->getStatusCode(),
                 ...(self::PESAN_HTTP[$galat->getStatusCode()] ?? self::PESAN_HTTP_LAIN),
-            ),
+            )->withHeaders($galat->getHeaders()),
             // Galat tak terduga: rincian hanya ke log, tidak pernah ke klien.
-            default => self::bentuk(
+            default                                   => self::bentuk(
                 500, 'GALAT_SERVER', 'Terjadi kesalahan pada server.',
                 config('app.debug') ? ['pesan_asli' => $galat->getMessage()] : [],
             ),
@@ -69,9 +73,9 @@ final class PenanganGalatApi
     ): JsonResponse {
         return response()->json([
             'sukses' => false,
-            'galat' => [
-                'kode' => $kode,
-                'pesan' => $pesan,
+            'galat'  => [
+                'kode'    => $kode,
+                'pesan'   => $pesan,
                 'rincian' => $rincian === [] ? null : $rincian,
             ],
         ], $status);
