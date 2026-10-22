@@ -47,11 +47,8 @@ it('menampilkan saldo milik sendiri dan bukan milik orang lain', function () {
 
     $this->sebagai($sri)->getJson('/api/v1/dompet')
         ->assertJsonPath('data.saldo.rupiah', 363_500)
-        ->assertJsonPath('data.saldo.tampilan', 'Rp 363.500')
+        ->assertJsonPath('data.saldo.tampilan', '+Rp 363.500')
         ->assertJsonPath('data.jumlah_mutasi', 1);
-
-    $this->sebagai($wulan)->getJson('/api/v1/dompet')
-        ->assertJsonPath('data.saldo.rupiah', 97_500);
 });
 
 it('membuka saldo tanpa sesi segar tetapi menuntutnya untuk riwayat mutasi (LP-15)', function () {

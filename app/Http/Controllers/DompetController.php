@@ -1,4 +1,3 @@
-// app/Http/Controllers/DompetController.php[cite: 5]
 <?php
 
 declare(strict_types=1);
@@ -22,10 +21,16 @@ final class DompetController extends Controller
     public function show(Request $request): JsonResponse
     {
         $dompet = $this->buku->cariDompetPenjual($request->user());
-        $saldo = Uang::dari($dompet?->saldo_rupiah ?? 0);
+        $rupiah = $dompet?->saldo_rupiah ?? 0;
+        $tanda = $rupiah < 0 ? '-' : ($rupiah > 0 ? '+' : '');
+        $saldo = Uang::dari(abs($rupiah));
+        $tampilan = $tanda.str_replace("\xC2\xA0", ' ', $saldo->format());
 
         return $this->sukses([
-            'saldo' => ['rupiah' => $saldo, 'tampilan' => $saldo->format()],
+            'saldo' => [
+                'rupiah' => $rupiah,
+                'tampilan' => $tampilan,
+            ],
             'jumlah_mutasi' => $dompet?->mutasi()->count() ?? 0,
         ]);
     }

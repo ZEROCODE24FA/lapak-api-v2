@@ -5,7 +5,6 @@ use Illuminate\Support\Facades\Route;
 
 /*
 | Tolak secara bawaan.
-|
 | Setiap rute di bawah /api/v1 WAJIB berada di belakang auth:sesi, kecuali yang terdaftar di sini.
 | Membuka sebuah rute untuk umum berarti menambah satu baris pada daftar ini, lewat PR yang
 | ditinjau pemilik D5. Lupa memasang middleware pada rute baru tidak lagi lolos diam-diam:

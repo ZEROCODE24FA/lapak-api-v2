@@ -1,4 +1,3 @@
-// app/Http/Resources/MutasiResource.php
 <?php
 
 declare(strict_types=1);
