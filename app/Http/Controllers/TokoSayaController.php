@@ -19,9 +19,10 @@ final class TokoSayaController extends Controller
     public function show(Request $request): JsonResponse
     {
         $toko = Toko::query()->milik($request->user())->withCount('produk')->firstOrFail();
-        
+
         return $this->sukses(TokoSayaResource::make($toko));
     }
+
     public function store(TokoSayaRequest $request): JsonResponse
     {
         $pemilik = $request->user();
@@ -47,11 +48,11 @@ final class TokoSayaController extends Controller
         return $this->sukses(TokoSayaResource::make($toko->refresh()), 201);
     }
 
-        public function update(TokoSayaRequest $request): JsonResponse
-        {
-            $toko = Toko::query()->milik($request->user())->firstOrFail();
-            $toko->update($request->validated());
+    public function update(TokoSayaRequest $request): JsonResponse
+    {
+        $toko = Toko::query()->milik($request->user())->firstOrFail();
+        $toko->update($request->validated());
 
-            return $this->sukses(TokoSayaResource::make($toko));
-        }
+        return $this->sukses(TokoSayaResource::make($toko));
+    }
 }
