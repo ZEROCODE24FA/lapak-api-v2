@@ -7,23 +7,23 @@
 
 | Kode | Isi | Status |
 |---|---|---|
-| Pembuka | Papan sesi 2 dan pembaruan CODEOWNERS | Belum |
-| A1 | Format kunci, tabel sesi, penerbit, pemeriksa | Belum |
-| A2 | Guard sesi, sesi segar, pembatas laju, alat bantu uji | Belum |
-| A3 | Penanda kepemilikan, GET /toko-saya | Belum |
-| A4 | Pemilah butir, GET /keranjang | Belum |
-| A5 | GET /dompet | Belum |
+| Pembuka | Papan sesi 2 dan pembaruan CODEOWNERS | Selesai |
+| A1 | Format kunci, tabel sesi, penerbit, pemeriksa | Selesai |
+| A2 | Guard sesi, sesi segar, pembatas laju, alat bantu uji | Selesai |
+| A3 | Penanda kepemilikan, GET /toko-saya | Selesai |
+| A4 | Pemilah butir, GET /keranjang | Selesai |
+| A5 | GET /dompet | Selesai |
 
 ## Jendela B: Implementasi
 
 | Kode | Isi | Status |
 |---|---|---|
-| B1 | Masuk, keluar, daftar sesi, cabut, konfirmasi | Belum |
-| B2 | Uji rute terlindung, pangkas sesi, header baku | Belum |
-| B3 | Buka toko, kelola produk | Belum |
-| B4 | Ubah isi keranjang, LP-5 | Belum |
-| B5 | Riwayat mutasi, seeder contoh | Belum |
-| Penutup | Papan sesi, tempat penegakan aturan | Belum |
+| B1 | Masuk, keluar, daftar sesi, cabut, konfirmasi | Selesai |
+| B2 | Uji rute terlindungi, pangkas sesi, header baku | Selesai |
+| B3 | Buka toko, kelola produk | Selesai |
+| B4 | Ubah isi keranjang, LP-5 | Selesai |
+| B5 | Riwayat mutasi, seeder contoh | Selesai |
+| Penutup | Papan sesi, tempat penegakan aturan | Selesai |
 
 ## Catatan penutup Sesi 2
 
@@ -35,4 +35,4 @@
 **Titipan untuk integrator berikutnya (Rani):**
 - Siapa pun yang masuk masih boleh membuka toko; batasi dengan peran dan Policy di Sesi 3.
 - Kunci sesi perlu dirotasi saat peran berubah (`PenerbitSesi::rotasi` sudah tersedia).
-- Daftar `RUTE_PUBLIK` pada `RuteTerlindungTest` hanya boleh berubah lewat PR yang ditinjau Sekar.
+- Daftar `RUTE_PUBLIK` pada `RuteTerlindungiTest` hanya boleh berubah lewat PR yang ditinjau Sekar.
