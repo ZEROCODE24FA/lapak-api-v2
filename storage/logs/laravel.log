@@ -18762,3 +18762,7 @@
 #75 /home/windows/lapak-api/vendor/bin/pest(119): include('...')
 #76 {main}
 "} 
+[2026-10-22 07:13:58] local.ERROR: Namespace declaration statement has to be the very first statement or after any declare call in the script {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Namespace declaration statement has to be the very first statement or after any declare call in the script at /home/toroo/Kampus/Kuliah Semester 3/Back End/SESI1LAPAK/lapak-api/database/seeders/ContohMutasiSeeder.php:4)
+[stacktrace]
+#0 {main}
+"} 
