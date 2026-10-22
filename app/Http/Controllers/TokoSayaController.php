@@ -19,17 +19,6 @@ final class TokoSayaController extends Controller
     public function show(Request $request): JsonResponse
     {
         $toko = Toko::query()->milik($request->user())->withCount('produk')->firstOrFail();
-
-        return $this->sukses(TokoSayaResource::make($toko));
-    }
-}
-
-final class TokoSayaController extends Controller
-{
-    /** Tidak ada parameter toko pada alamatnya: toko ditentukan sesi, bukan klien. */
-    public function show(Request $request): JsonResponse
-    {
-        $toko = Toko::query()->milik($request->user())->withCount('produk')->firstOrFail();
         
         return $this->sukses(TokoSayaResource::make($toko));
     }
