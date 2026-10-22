@@ -1,11 +1,12 @@
 <?php
+
 use App\Models\Pengguna;
 use App\Models\Sesi;
 use App\Services\PenerbitSesi;
 
 it('memangkas sesi yang sudah lama mati dan membiarkan sisanya', function () {
-    $penerbit      = app(PenerbitSesi::class);
-    $pengguna      = Pengguna::factory()->create();
+    $penerbit = app(PenerbitSesi::class);
+    $pengguna = Pengguna::factory()->create();
     [$dicabutLama] = $penerbit->terbitkan($pengguna, 'Dicabut lama');
     $penerbit->cabut($dicabutLama);
     [$kedaluwarsaLama] = $penerbit->terbitkan($pengguna, 'Kedaluwarsa lama');

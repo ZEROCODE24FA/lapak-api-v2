@@ -16,8 +16,8 @@ it('mengembalikan 404 berbentuk kontrak, bukan halaman HTML', function () {
     $this->get('/api/v1/alamat-yang-tidak-ada') // sengaja tanpa header Accept
         ->assertNotFound()
         ->assertExactJson(['sukses' => false, 'galat' => [
-            'kode'    => 'TIDAK_DITEMUKAN',
-            'pesan'   => 'Sumber daya tidak ditemukan.',
+            'kode' => 'TIDAK_DITEMUKAN',
+            'pesan' => 'Sumber daya tidak ditemukan.',
             'rincian' => null,
         ]]);
 });
@@ -35,8 +35,8 @@ it('meneruskan kode aturan dari GalatDomain', function () {
     $this->getJson('/api/_uji/galat-domain')
         ->assertStatus(409)
         ->assertExactJson(['sukses' => false, 'galat' => [
-            'kode'    => 'LP-13',
-            'pesan'   => 'Saldo tidak cukup.',
+            'kode' => 'LP-13',
+            'pesan' => 'Saldo tidak cukup.',
             'rincian' => ['kurang' => 5000],
         ]]);
 });
@@ -54,7 +54,7 @@ it('menyembunyikan rincian galat tak terduga saat debug mati', function () {
 });
 
 it('melarang penyimpanan respons API di cache', function () {
-    $sehat   = $this->getJson('/api/v1/health')->assertOk();
+    $sehat = $this->getJson('/api/v1/health')->assertOk();
     $ditolak = $this->getJson('/api/v1/saya')->assertUnauthorized();
     expect($sehat->headers->get('Cache-Control'))->toContain('no-store')
         ->and($ditolak->headers->get('Cache-Control'))->toContain('no-store');
@@ -65,7 +65,7 @@ it('menyertakan header baku pada 401 dan 429', function () {
     foreach (range(1, 5) as $ke) {
         $this->postJson('/api/v1/masuk', ['surel' => 'x@lapak.test', 'kata_sandi' => "tebakan-{$ke}"]);
     }
-    $keenam  = ['surel' => 'x@lapak.test', 'kata_sandi' => 'tebakan-6'];
+    $keenam = ['surel' => 'x@lapak.test', 'kata_sandi' => 'tebakan-6'];
     $respons = $this->postJson('/api/v1/masuk', $keenam)
         ->assertTooManyRequests()
         ->assertJsonPath('galat.kode', 'TERLALU_SERING');
