@@ -28,5 +28,4 @@ Thumbs.db
 /storage/logs/*.log
 /bootstrap/cache/*.php
 /vendor
-.env
 /storage/logs/*.log
