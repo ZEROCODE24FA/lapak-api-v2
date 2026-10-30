@@ -9,6 +9,7 @@ use App\Http\Requests\KonfirmasiSandiRequest;
 use App\Http\Resources\PenggunaResource;
 use App\Http\Resources\SesiResource;
 use App\Models\Sesi;
+use App\Services\PemeriksaIzin;
 use App\Services\PemeriksaKataSandi;
 use App\Services\PenerbitSesi;
 use Illuminate\Http\JsonResponse;
@@ -18,11 +19,16 @@ final class SesiController extends Controller
 {
     public function __construct(private readonly PenerbitSesi $penerbit) {}
 
-    /** GET /saya: siapa saya, dan lewat sesi yang mana. */
-    public function saya(Request $request): JsonResponse
+    /**
+     * GET /saya: siapa saya, apa yang boleh saya lakukan, dan lewat sesi yang mana.
+     * Daftar izin dipakai klien untuk memilih menu yang ditampilkan. Keputusan boleh-tidaknya
+     * sebuah tindakan tetap diambil server pada setiap permintaan.
+     */
+    public function saya(Request $request, PemeriksaIzin $izin): JsonResponse
     {
         return $this->sukses([
-            'pengguna' => PenggunaResource::make($request->user()),
+            'pengguna' => PenggunaResource::make($request->user()->load('peran')),
+            'izin' => $izin->daftar($request->user()),
             'sesi' => SesiResource::make(Sesi::dariPermintaan($request)),
         ]);
     }
@@ -50,8 +56,6 @@ final class SesiController extends Controller
 
     /**
      * POST /sesi/konfirmasi: membuktikan ulang kata sandi (LP-15).
-     * Sesi menjadi segar DAN kuncinya diganti. Bila kunci lama sudah telanjur dicuri,
-     * pencurinya tidak ikut menikmati kedudukan baru sesi ini.
      */
     public function konfirmasi(KonfirmasiSandiRequest $request, PemeriksaKataSandi $sandi): JsonResponse
     {
@@ -71,8 +75,6 @@ final class SesiController extends Controller
 
     /**
      * DELETE /sesi/{pengenal}: mencabut satu perangkat.
-     * Pencarian SELALU dibatasi pada sesi milik pengguna yang sedang masuk. Pengenal sesi orang lain
-     * dijawab 404, sama seperti pengenal yang tidak pernah ada.
      */
     public function destroy(Request $request, string $pengenal): JsonResponse
     {
