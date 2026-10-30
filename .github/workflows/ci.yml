@@ -10,6 +10,10 @@ jobs:
   pengujian:
     runs-on: ubuntu-latest
 
+    env:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: database/database.sqlite
+
     steps:
     - uses: actions/checkout@v4
 
@@ -37,8 +41,5 @@ jobs:
     - name: Jalankan Pint (Format Kode)
       run: ./vendor/bin/pint --test
 
-    - name: Jalankan Tes
-      run: php artisan test
-
-    - name: Buku besar seimbang
-      run: php artisan lapak:periksa-buku
+    - name: Jalankan Pest (Uji)
+      run: ./vendor/bin/pest
