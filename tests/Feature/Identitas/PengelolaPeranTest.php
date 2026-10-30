@@ -65,8 +65,8 @@ it('mencabut seluruh sesi pengguna setiap kali perannya berubah', function () {
 
     $this->pengelola->beri($tini, NamaPeran::Penjual);
 
-    $this->withKunci($kunciLaptop)->getJson('/api/v1/saya')->assertUnauthorized();
-    $this->withKunci($kunciPonsel)->getJson('/api/v1/saya')->assertUnauthorized();
+    $this->denganKunci($kunciLaptop)->getJson('/api/v1/saya')->assertUnauthorized();
+    $this->denganKunci($kunciPonsel)->getJson('/api/v1/saya')->assertUnauthorized();
 });
 
 it('membiarkan sesi tetap berlaku bila tidak ada peran yang berubah', function () {
@@ -76,7 +76,7 @@ it('membiarkan sesi tetap berlaku bila tidak ada peran yang berubah', function (
     $this->pengelola->beri($sri, NamaPeran::Penjual);
     $this->pengelola->cabut($sri, NamaPeran::Admin);
 
-    $this->withKunci($kunci)->getJson('/api/v1/saya')->assertOk();
+    $this->denganKunci($kunci)->getJson('/api/v1/saya')->assertOk();
 });
 
 it('tidak menyentuh sesi pengguna lain', function () {
@@ -86,12 +86,12 @@ it('tidak menyentuh sesi pengguna lain', function () {
 
     $this->pengelola->beri($tini, NamaPeran::Penjual);
 
-    $this->withKunci($kunciAndi)->getJson('/api/v1/saya')->assertOk();
+    $this->denganKunci($kunciAndi)->getJson('/api/v1/saya')->assertOk();
 });
 
 it('gagal keras, bukan 404, bila data acuan peran belum diisi', function () {
     DB::table('peran')->delete();
 
     expect(fn () => $this->pengelola->beri(Pengguna::factory()->create(), NamaPeran::Pembeli))
-        ->throws(LogicException::class, 'Jalankan PeranIzinSeeder');
+        ->toThrow(LogicException::class, 'Jalankan PeranIzinSeeder');
 });

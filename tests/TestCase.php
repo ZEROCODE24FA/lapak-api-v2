@@ -22,7 +22,7 @@ abstract class TestCase extends BaseTestCase
 
     protected function sebagai(Pengguna $pengguna, bool $segar = true): static
     {
-        [$this->sesiUji, $kunci] = app(PenerbitSesi::class)->terbitkan($pengguna, 'Perangkat uji');
+        [$this->sesiUji, $kunci] = app(PenerbitSesi::class)->terbitkan($pengguna, 'Perangkat Uji');
         if (! $segar) {
             $this->sesiUji->forceFill(['dikonfirmasi_pada' => now()->subHour()])->save();
         }
@@ -41,7 +41,7 @@ abstract class TestCase extends BaseTestCase
     }
 
     public function call(
-        $method, $uri, $parameters = [], $cookies = [], $files = [], $server = [], $content = null,
+        $method, $uri, $parameters = [], $cookies = [], $files = [], $server = [], $content = null
     ) {
         $this->app['auth']->forgetGuards();
 
