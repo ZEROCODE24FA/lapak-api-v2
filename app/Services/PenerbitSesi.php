@@ -9,15 +9,8 @@ use App\Models\Pengguna;
 use App\Models\Sesi;
 use Illuminate\Support\Str;
 
-/**
- * Satu-satunya tempat kunci sesi dibuat, diganti, dan dicabut.
- */
 final class PenerbitSesi
 {
-    /**
-     * @return array{0: Sesi, 1: string} sesi dan kunci utuhnya. Kunci utuh hanya ada di sini,
-     *                                   saat ini; setelah fungsi ini selesai tidak dapat diperoleh lagi.
-     */
     public function terbitkan(
         Pengguna $pengguna,
         string $namaPerangkat,
@@ -34,7 +27,6 @@ final class PenerbitSesi
             'nama_perangkat' => Str::limit($namaPerangkat, 57),
             'ip' => $ip,
             'agen_pengguna' => $agenPengguna === null ? null : Str::limit($agenPengguna, 252),
-            // Login adalah pembuktian kata sandi, jadi sesi baru langsung segar (LP-15).
             'dikonfirmasi_pada' => now(),
             'terakhir_dipakai_pada' => now(),
             'kedaluwarsa_pada' => now()->addDays(config('lapak.sesi.masa_hidup_hari')),
@@ -43,11 +35,6 @@ final class PenerbitSesi
         return [$sesi, $kunci->teks()];
     }
 
-    /**
-     * Mengganti rahasia tanpa mengganti sesi. Kunci lama mati saat itu juga.
-     * Dipanggil setiap kali kedudukan sesi naik: setelah konfirmasi kata sandi sekarang,
-     * setelah perubahan peran pada Sesi 3.
-     */
     public function rotasi(Sesi $sesi): string
     {
         $kunci = KunciSesi::baru($sesi->pengenal);
@@ -66,5 +53,13 @@ final class PenerbitSesi
         if ($sesi->dicabut_pada === null) {
             $sesi->forceFill(['dicabut_pada' => now()])->save();
         }
+    }
+
+    public function cabutSemua(Pengguna $pengguna): int
+    {
+        return Sesi::query()
+            ->berlaku()
+            ->where('pengguna_id', $pengguna->id)
+            ->update(['dicabut_pada' => now()]);
     }
 }
