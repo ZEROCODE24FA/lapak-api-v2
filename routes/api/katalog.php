@@ -17,12 +17,21 @@ Route::middleware('auth:sesi')
     ->name('toko-saya.')
     ->whereNumber('id')
     ->group(function (): void {
+        // Melihat dan membenahi toko sendiri tidak menuntut izin khusus: pemilik toko yang masih
+        // menunggu persetujuan belum menjadi penjual, tetapi harus dapat memperbaiki datanya.
         Route::get('/', [TokoSayaController::class, 'show'])->name('show');
-        Route::post('/', [TokoSayaController::class, 'store'])->name('store');
         Route::patch('/', [TokoSayaController::class, 'update'])->name('update');
 
-        Route::get('produk', [ProdukSayaController::class, 'index'])->name('produk.index');
-        Route::post('produk', [ProdukSayaController::class, 'store'])->name('produk.store');
-        Route::patch('produk/{id}', [ProdukSayaController::class, 'update'])->name('produk.update');
-        Route::delete('produk/{id}', [ProdukSayaController::class, 'destroy'])->name('produk.destroy');
+        Route::post('/', [TokoSayaController::class, 'store'])
+            ->middleware('izin:toko.buka')
+            ->name('store');
+
+        // Produk baru dapat dikelola setelah toko disetujui dan pemiliknya menjadi penjual.
+        Route::middleware('izin:produk.kelola')->group(function (): void {
+            Route::get('produk', [ProdukSayaController::class, 'index'])->name('produk.index');
+            Route::post('produk', [ProdukSayaController::class, 'store'])->name('produk.store');
+            Route::patch('produk/{id}', [ProdukSayaController::class, 'update'])->name('produk.update');
+            Route::delete('produk/{id}', [ProdukSayaController::class, 'destroy'])
+                ->name('produk.destroy');
+        });
     });
