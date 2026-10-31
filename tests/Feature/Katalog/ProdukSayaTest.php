@@ -8,16 +8,16 @@ use App\Models\Produk;
 use App\Models\Toko;
 
 beforeEach(function () {
-    $this->sri     = Pengguna::factory()->penjual()->create();
+    $this->sri = Pengguna::factory()->penjual()->create();
     $this->tokoSri = Toko::factory()->for($this->sri, 'pemilik')->create();
-    $this->batik   = Kategori::factory()->create();
+    $this->batik = Kategori::factory()->create();
 
-    $this->dataProduk = fn(array $timpa = []) => array_merge([
-        'nama'         => 'Kain Batik Cap Sogan',
-        'kategori_id'  => $this->batik->id,
+    $this->dataProduk = fn (array $timpa = []) => array_merge([
+        'nama' => 'Kain Batik Cap Sogan',
+        'kategori_id' => $this->batik->id,
         'harga_rupiah' => 185_000,
-        'stok'         => 25,
-        'berat_gram'   => 400,
+        'stok' => 25,
+        'berat_gram' => 400,
     ], $timpa);
 });
 
@@ -43,7 +43,7 @@ it('tetap membolehkan penjual mengelola produk selagi tokonya ditangguhkan', fun
         ->assertCreated()
         ->json('data.id');
 
-// Boleh dikelola, tetapi tidak tampil: yang menutupnya status toko, bukan izin (LP-4).
+    // Boleh dikelola, tetapi tidak tampil: yang menutupnya status toko, bukan izin (LP-4).
     expect(Produk::find($id))->not->toBeNull();
     $this->tanpaKunci()->getJson('/api/v1/produk')->assertJsonCount(0, 'data');
 
@@ -81,10 +81,10 @@ it('menolak harga yang bukan bilangan bulat rupiah (LP-1)', function (mixed $har
         ->assertUnprocessable()
         ->assertJsonStructure(['galat' => ['rincian' => ['harga_rupiah']]]);
 })->with([
-    'pecahan'         => [185_000.5],
-    'teks berformat'  => ['185.000'],
-    'nol'             => [0],
-    'negatif'         => [-185_000],
+    'pecahan' => [185_000.5],
+    'teks berformat' => ['185.000'],
+    'nol' => [0],
+    'negatif' => [-185_000],
     'melampaui batas' => [1_000_000_001],
 ]);
 
