@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\ModerasiTokoController;
 use App\Http\Controllers\ProdukSayaController;
 use App\Http\Controllers\TokoSayaController;
 use Illuminate\Support\Facades\Route;
@@ -33,5 +34,21 @@ Route::middleware('auth:sesi')
             Route::patch('produk/{id}', [ProdukSayaController::class, 'update'])->name('produk.update');
             Route::delete('produk/{id}', [ProdukSayaController::class, 'destroy'])
                 ->name('produk.destroy');
+        });
+    });
+
+// Pintu admin atas toko.
+Route::middleware(['auth:sesi', 'izin:toko.moderasi'])
+    ->prefix('admin/toko')
+    ->name('admin.toko.')
+    ->whereNumber('id')
+    ->group(function (): void {
+        Route::get('/', [ModerasiTokoController::class, 'index'])->name('index');
+
+        // Menyetujui toko berarti memberi peran penjual: tindakan sensitif (LP-15).
+        Route::middleware('sesi.segar')->group(function (): void {
+            Route::post('{id}/setujui', [ModerasiTokoController::class, 'setujui'])->name('setujui');
+            Route::post('{id}/tangguhkan', [ModerasiTokoController::class, 'tangguhkan'])
+                ->name('tangguhkan');
         });
     });
