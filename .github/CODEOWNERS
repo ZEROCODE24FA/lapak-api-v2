@@ -1,6 +1,5 @@
 # Pemilik berkas otomatis diminta meninjau setiap PR yang menyentuh berkasnya.
 # Berkas ini hanya disunting integrator, pada unggahan pembuka tiap sesi.
-# Ganti @akun-... dengan nama akun GitHub anggota tim Anda.
 
 # D1 Identitas dan Sesi
 /app/Models/Pengguna.php                 @ZEROCODE24FA
@@ -28,7 +27,7 @@
 # D3 Keranjang dan Pesanan
 /app/Domain/                             @Toroosnc
 /app/Models/Keranjang.php                @Toroosnc
-/app/Models/ButirKeranjang.php           @Toroosnc
+/app/Models/ButirKeranjang.php            @Toroosnc
 /app/Services/PenyusunBelanja.php        @Toroosnc
 /app/Services/LayananKeranjang.php       @bayubp203
 /app/Http/Controllers/KeranjangController.php @bayubp203
@@ -36,13 +35,13 @@
 /tests/Feature/Belanja/                  @Toroosnc
 
 # D4 Pembayaran dan Saldo
-/app/Models/Dompet.php                   @Moshcanour
+/app/Models/Dompet.php                    @Moshcanour
 /app/Models/MutasiSaldo.php              @Moshcanour
 /app/Services/BukuBesar.php              @Moshcanour
 /app/Console/Commands/PeriksaBuku.php    @Moshcanour
 /app/Http/Controllers/DompetController.php @Toroosnc
-/routes/api/dompet.php                   @Toroosnc
-/tests/Feature/Dompet/                   @Moshcanour
+/routes/api/dompet.php                    @Toroosnc
+/tests/Feature/Dompet/                    @Moshcanour
 
 # D5 Otorisasi, Audit, dan Kualitas, termasuk seluruh berkas bersama
 /app/Exceptions/                         @ahmaduu02
@@ -73,3 +72,37 @@
 # Pengecualian. Pada CODEOWNERS, pola yang cocok PALING AKHIR yang menang,
 # jadi pengecualian ditulis di bawah aturan umumnya.
 /app/Domain/Sesi/                        @athallahersandikaa
+
+# ==========================================
+# BERKAS BARU SESI 4 (Keamanan Transaksi)
+# ==========================================
+/app/Models/Alamat.php                   @ZEROCODE24FA
+/app/Services/BukuAlamat.php             @ZEROCODE24FA
+/app/Services/PenjagaTransaksi.php       @ZEROCODE24FA
+/app/Http/Controllers/AlamatController.php @ZEROCODE24FA
+/app/Services/PenjagaStok.php            @athallahersandikaa
+/app/Models/ButirPesanan.php            @Toroosnc
+/app/Models/Checkout.php                @Toroosnc
+/app/Models/Pesanan.php                 @Toroosnc
+/app/Services/GembokCheckout.php        @Toroosnc
+/app/Services/MesinStatusPesanan.php    @Toroosnc
+/app/Services/LayananCheckout.php       @Toroosnc
+/app/Services/PembatalanOtomatis.php    @Toroosnc
+/app/Http/Controllers/CheckoutController.php @Toroosnc
+/app/Http/Controllers/PesananSayaController.php @Toroosnc
+/app/Console/Commands/BatalkanKedaluwarsa.php @Toroosnc
+/app/Models/Pembayaran.php              @Moshcanour
+/app/Services/LayananPembayaran.php     @Moshcanour
+/app/Services/TandaTanganGateway.php    @Moshcanour
+/app/Http/Controllers/WebhookPembayaranController.php @Moshcanour
+/app/Http/Controllers/PembayaranSayaController.php @Moshcanour
+/app/Console/Commands/SimulasiBayar.php  @Moshcanour
+/app/Models/KunciIdempotensi.php        @ahmaduu02
+/app/Console/Commands/Balapan.php        @ahmaduu02
+/app/Console/Commands/BalapanAnak.php    @ahmaduu02
+/app/Balapan/                            @ahmaduu02
+/app/Balapan/AlamatPertama.php          @ZEROCODE24FA
+/app/Balapan/RebutanStok.php            @athallahersandikaa
+/app/Balapan/PenyesuaianStok.php        @athallahersandikaa
+/app/Balapan/KeranjangGanda.php         @Toroosnc
+/app/Balapan/WebhookGanda.php           @Moshcanour
