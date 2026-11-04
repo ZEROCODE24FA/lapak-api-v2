@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AlamatController;
 use App\Http\Controllers\MasukController;
 use App\Http\Controllers\PeranPenggunaController;
 use App\Http\Controllers\RegistrasiController;
@@ -25,7 +26,7 @@ Route::middleware('auth:sesi')->group(function (): void {
         ->name('sesi.destroy');
 });
 
-// Pintu admin atas peran. Urutannya: kunci sah (401), memegang izin (403), barulah yang lain[cite: 16].
+// Pintu admin atas peran. Urutannya: kunci sah (401), memegang izin (403), barulah yang lain
 Route::middleware(['auth:sesi', 'izin:peran.kelola'])
     ->prefix('admin/pengguna')
     ->name('admin.pengguna.')
@@ -33,11 +34,20 @@ Route::middleware(['auth:sesi', 'izin:peran.kelola'])
     ->group(function (): void {
         Route::get('/', [PeranPenggunaController::class, 'index'])->name('index');
 
-        // Mengubah kewenangan orang lain adalah tindakan sensitif (LP-15)[cite: 16].
+        // Mengubah kewenangan orang lain adalah tindakan sensitif (LP-15).
         Route::middleware('sesi.segar')->group(function (): void {
             Route::put('{id}/peran/{peran}', [PeranPenggunaController::class, 'beri'])
                 ->name('peran.beri');
             Route::delete('{id}/peran/{peran}', [PeranPenggunaController::class, 'cabut'])
                 ->name('peran.cabut');
         });
+    });
+
+// Alamat kirim milik pengguna sesi. Izin pesanan.buat lahir bersama rute ini.
+Route::middleware(['auth:sesi', 'izin:pesanan.buat'])
+    ->prefix('alamat')
+    ->name('alamat.')
+    ->whereNumber('id')
+    ->group(function (): void {
+        Route::get('/', [AlamatController::class, 'index'])->name('index');
     });

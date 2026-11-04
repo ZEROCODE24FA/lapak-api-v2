@@ -193,7 +193,11 @@ it('menolak akun yang tidak memegang izin keranjang.kelola', function (string $p
 })->with(['admin', 'keuangan', 'auditor']);
 
 it('tetap membuka simulasi belanja bagi pengunjung tanpa akun', function () {
-    $this->postJson('/api/v1/simulasi-belanja', [
-        'butir' => [['produk_id' => $this->kain->id, 'kuantitas' => 1]],
-    ])->assertOk();
+    $produk = Produk::factory()->create();
+
+    $respon = $this->postJson('/api/v1/simulasi-belanja', [
+        'butir' => [['produk_id' => $produk->id, 'kuantitas' => 1]],
+    ]);
+
+    $respon->assertOk();
 });

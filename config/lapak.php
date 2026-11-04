@@ -25,7 +25,11 @@ return [
         'kuantitas_maksimum' => 99,
     ],
 
-    // LP-14 dan LP-15: umur kunci sesi.
+    'transaksi' => [
+        'batas_segar_rupiah' => (int) env('LAPAK_BATAS_SEGAR_RUPIAH', 2_000_000),
+        'laju_per_menit' => 10,
+        'alamat_maksimum' => 5,
+    ],
     'sesi' => [
         'masa_hidup_hari' => (int) env('LAPAK_SESI_MASA_HIDUP_HARI', 7),
         'menganggur_menit' => (int) env('LAPAK_SESI_MENGANGGUR_MENIT', 120),
