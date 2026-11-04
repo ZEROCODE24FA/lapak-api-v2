@@ -12,7 +12,7 @@ abstract class TestCase extends BaseTestCase
 {
     /**
      * Peran dan izin adalah data acuan, bukan data contoh: tanpa keduanya aplikasi tidak dapat
-     * memutuskan apa pun. Setiap uji yang memakai basis data memulainya dengan tabel itu terisi.
+     * memutuskan apa pun. Setiap uji yang memakai basis data memulainya dengan tabel itu tersedia.
      */
     protected $seed = true;
 
@@ -22,7 +22,7 @@ abstract class TestCase extends BaseTestCase
 
     protected function sebagai(Pengguna $pengguna, bool $segar = true): static
     {
-        [$this->sesiUji, $kunci] = app(PenerbitSesi::class)->terbitkan($pengguna, 'Perangkat Uji');
+        [$this->sesiUji, $kunci] = app(PenerbitSesi::class)->terbitkan($pengguna, 'Perangkat Pengujian');
         if (! $segar) {
             $this->sesiUji->forceFill(['dikonfirmasi_pada' => now()->subHour()])->save();
         }

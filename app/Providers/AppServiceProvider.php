@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Pengguna;
+use App\Models\Sesi;
 use App\Services\PemeriksaSesi;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -43,14 +44,18 @@ class AppServiceProvider extends ServiceProvider
     private function daftarkanPembatasLaju(): void
     {
         RateLimiter::for('masuk', fn (Request $request) => [
-            Limit::perMinute(config('lapak.laju.masuk_per_akun'))
+            Limit::perMinute(config('lapak.laju.masuk_per_akun', 5))
                 ->by('masuk:'.mb_strtolower((string) $request->input('surel')).'|'.$request->ip()),
-            Limit::perMinute(config('lapak.laju.masuk_per_ip'))
+            Limit::perMinute(config('lapak.laju.masuk_per_ip', 20))
                 ->by('masuk-ip:'.$request->ip()),
         ]);
 
+        RateLimiter::for('transaksi', fn (Request $request) => Limit::perMinute(
+            config('lapak.transaksi.laju_per_menit', 10),
+        )->by('transaksi:'.Sesi::dariPermintaan($request)->pengenal));
+
         RateLimiter::for('konfirmasi', fn (Request $request) => Limit::perMinute(
-            config('lapak.laju.konfirmasi'),
+            config('lapak.laju.konfirmasi', 5)
         )->by('konfirmasi:'.($request->user()?->id ?? $request->ip())));
     }
 }
