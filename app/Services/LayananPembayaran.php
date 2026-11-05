@@ -42,6 +42,7 @@ final class LayananPembayaran
         }
 
         $pembayaran->forceFill(['status' => StatusPembayaran::Kedaluwarsa])->save();
+
         return true;
     }
 }

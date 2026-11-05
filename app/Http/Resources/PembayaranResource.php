@@ -15,6 +15,7 @@ final class PembayaranResource extends JsonResource
     public function toArray(Request $request): array
     {
         $jumlah = Uang::dari($this->jumlah_rupiah);
+
         return [
             'kode' => $this->kode,
             'status' => $this->status->value,
