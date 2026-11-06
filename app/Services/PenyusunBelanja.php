@@ -13,6 +13,7 @@ use App\Domain\Uang;
 use App\Exceptions\ProdukTidakDapatDibeli;
 use App\Models\Pengguna;
 use App\Models\Produk;
+use Illuminate\Support\Collection;
 
 /**
  * Jembatan antara basis data dan rumus murni: mengambil harga dan stok TERKINI dari server,
@@ -28,16 +29,21 @@ final class PenyusunBelanja
      * @param  Pengguna|null  $pembeli  bila diisi, produk dari toko miliknya ikut ditandai (LP-5)
      * @return array{0: list<RincianToko>, 1: list<ButirBermasalah>}
      */
-    public function pilah(array $butir, ?Pengguna $pembeli = null): array
-    {
+    public function pilah(
+        array $butir,
+        ?Pengguna $pembeli = null,
+        ?Collection $diTangan = null,
+    ): array {
         $diminta = collect($butir)->pluck('kuantitas', 'produk_id');
 
-        $produk = Produk::query()
-            ->tampil()
-            ->with('toko')
-            ->whereIn('id', $diminta->keys())
-            ->get()
-            ->keyBy('id');
+        $produk = $diTangan !== null
+            ? $diTangan->filter(fn (Produk $barang) => $barang->sedangTampil())->keyBy('id')
+            : Produk::query()
+                ->tampil()
+                ->with('toko')
+                ->whereIn('id', $diminta->keys())
+                ->get()
+                ->keyBy('id');
 
         $baris = [];
         $toko = [];
@@ -97,9 +103,12 @@ final class PenyusunBelanja
      * @param  list<array{produk_id: int, kuantitas: int}>  $butir
      * @return list<RincianToko>
      */
-    public function susun(array $butir, ?Pengguna $pembeli = null): array
-    {
-        [$rincian, $bermasalah] = $this->pilah($butir, $pembeli);
+    public function susun(
+        array $butir,
+        ?Pengguna $pembeli = null,
+        ?Collection $diTangan = null,
+    ): array {
+        [$rincian, $bermasalah] = $this->pilah($butir, $pembeli, $diTangan);
 
         $hilang = [];
         foreach ($bermasalah as $masalah) {
