@@ -1,8 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Http\Controllers\Api\PembayaranController;
 use App\Http\Controllers\BukuBesarController;
 use App\Http\Controllers\DompetController;
 use Illuminate\Support\Facades\Route;
+
+// Pembayaran checkout oleh pengguna terautentikasi
+Route::middleware('auth:sesi')->group(function (): void {
+    Route::post('checkout/{checkout}/pembayaran', PembayaranController::class)
+        ->name('checkout.pembayaran');
+});
 
 // Dompet milik sendiri: hanya pemegang izin dompet.lihat, yaitu penjual.
 Route::middleware(['auth:sesi', 'izin:dompet.lihat'])->group(function (): void {

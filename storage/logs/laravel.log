@@ -93208,3 +93208,23 @@
 #46 C:/semester 3/Back end/SESI1LAPAK/lapak-api/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
 #47 {main}
 "} 
+[2026-11-07 07:39:25] local.ERROR: There are no commands defined in the "boost" namespace. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"boost\" namespace. at C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php:717)
+[stacktrace]
+#0 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php(770): Symfony/Component/Console/Application->findNamespace('boost')
+#1 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php(322): Symfony/Component/Console/Application->find('boost:mcp')
+#2 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php(219): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(205): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1243): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#5 C:/semester 3/Back end/SESI1LAPAK/lapak-api/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#6 {main}
+"} 
+[2026-11-07 07:39:26] local.ERROR: There are no commands defined in the "boost" namespace. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"boost\" namespace. at C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php:717)
+[stacktrace]
+#0 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php(770): Symfony/Component/Console/Application->findNamespace('boost')
+#1 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php(322): Symfony/Component/Console/Application->find('boost:mcp')
+#2 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/symfony/console/Application.php(219): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(205): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/semester 3/Back end/SESI1LAPAK/lapak-api/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1243): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#5 C:/semester 3/Back end/SESI1LAPAK/lapak-api/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#6 {main}
+"} 
