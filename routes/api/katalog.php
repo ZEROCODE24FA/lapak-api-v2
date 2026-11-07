@@ -34,6 +34,10 @@ Route::middleware('auth:sesi')
             Route::patch('produk/{id}', [ProdukSayaController::class, 'update'])->name('produk.update');
             Route::delete('produk/{id}', [ProdukSayaController::class, 'destroy'])
                 ->name('produk.destroy');
+            // Mengubah stok: wajib Idempotency-Key (LP-11).
+            Route::post('produk/{id}/stok', [ProdukSayaController::class, 'stok'])
+                ->middleware('idempoten')
+                ->name('produk.stok');
         });
     });
 
