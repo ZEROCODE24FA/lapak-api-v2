@@ -9,7 +9,6 @@ declare(strict_types=1);
 |--------------------------------------------------------------------------
 */
 return [
-    'POST api/v1/checkout/{checkout}/pembayaran' => '*',
     'GET api/v1/dompet' => ['penjual'],
     'GET api/v1/dompet/mutasi' => ['penjual'],
     'GET api/v1/buku-besar/dompet' => ['keuangan', 'auditor'],
