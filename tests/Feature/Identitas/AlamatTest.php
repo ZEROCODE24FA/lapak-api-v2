@@ -1,3 +1,25 @@
+<?php
+
+use App\Models\Alamat;
+use App\Models\Pengguna;
+
+beforeEach(function () {
+    $this->andi = Pengguna::factory()->pembeli()->create();
+});
+
+/** Isian sah untuk POST /api/v1/alamat. $timpa menggantikan sebagian isian. */
+function dataAlamat(array $timpa = []): array
+{
+    return array_merge([
+        'label' => 'Rumah',
+        'nama_penerima' => 'Andi Nugroho',
+        'telepon' => '081200000008',
+        'jalan' => 'Jl. Slamet Riyadi No. 12',
+        'kota' => 'Surakarta',
+        'kode_pos' => '57111',
+    ], $timpa);
+}
+
 it('mendaftar alamat milik sendiri saja, alamat utama lebih dulu', function () {
     Alamat::factory()->cadangan()->for($this->andi, 'pengguna')
         ->create(['jalan' => 'Jl. Kantor 1']);
@@ -86,7 +108,7 @@ it('menjawab 404 untuk alamat milik orang lain dan tidak mengubahnya', function 
 
     $this->putJson("/api/v1/alamat/{$milikLain->id}/utama")->assertNotFound();
     $this->deleteJson("/api/v1/alamat/{$milikLain->id}")->assertNotFound();
-    $this->deleteJson("/api/v1/alamat/abc")->assertNotFound();
+    $this->deleteJson('/api/v1/alamat/abc')->assertNotFound();
 
     expect($milikLain->refresh()->utama)->toBeFalse()
         ->and(Alamat::query()->milik($this->andi)->where('utama', true)->count())->toBe(1);
