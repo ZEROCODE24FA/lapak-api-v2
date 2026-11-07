@@ -13,7 +13,8 @@ uses(RefreshDatabase::class);
 
 test('layanan pembayaran membuat tagihan baru untuk checkout', function () {
     $checkout = Checkout::factory()->create(['total_rupiah' => 150000]);
-    $layanan = new LayananPembayaran;
+    // Menggunakan app() agar dependensi disuntikkan secara otomatis
+    $layanan = app(LayananPembayaran::class);
 
     $pembayaran = $layanan->buat($checkout);
 
