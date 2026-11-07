@@ -29,7 +29,7 @@ final class BukuAlamat
     public function tambah(Pengguna $pemilik, array $data): Alamat
     {
         return $this->terkunci($pemilik, function (Collection $punya) use ($pemilik, $data) {
-            if ($punya->count() >= config('lapak.alamat_maksimum')) {
+            if ($punya->count() >= config('lapak.transaksi.alamat_maksimum')) {
                 throw new GalatDomain('ALAMAT_PENUH', 'Jumlah alamat sudah mencapai batas.', 422);
             }
 
