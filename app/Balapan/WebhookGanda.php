@@ -12,6 +12,7 @@ use App\Models\MutasiSaldo;
 use App\Models\Pembayaran;
 use App\Models\Pesanan;
 use App\Services\BukuBesar;
+use App\Services\LayananPembayaran;
 use App\Services\TandaTanganGateway;
 use Illuminate\Support\Str;
 
@@ -29,24 +30,24 @@ final class WebhookGanda implements SkenarioBalapan
     public function siapkan(): array
     {
         $checkout = Checkout::factory()->create(['total_rupiah' => self::TAGIHAN]);
-        
+
         $p1 = Pesanan::factory()->make();
         $p1->forceFill([
-            'nomor' => 'PSN-1', 
-            'total_rupiah' => 200000, 
-            'status' => StatusPesanan::MenungguPembayaran
+            'nomor' => 'PSN-1',
+            'total_rupiah' => 200000,
+            'status' => StatusPesanan::MenungguPembayaran,
         ]);
-        
+
         $p2 = Pesanan::factory()->make();
         $p2->forceFill([
-            'nomor' => 'PSN-2', 
-            'total_rupiah' => 289500, 
-            'status' => StatusPesanan::MenungguPembayaran
+            'nomor' => 'PSN-2',
+            'total_rupiah' => 289500,
+            'status' => StatusPesanan::MenungguPembayaran,
         ]);
-        
+
         $checkout->pesanan()->saveMany([$p1, $p2]);
 
-        $pembayaran = app(\App\Services\LayananPembayaran::class)->buat($checkout);
+        $pembayaran = app(LayananPembayaran::class)->buat($checkout);
 
         $badan = json_encode([
             'id_peristiwa' => 'EVT-'.Str::random(10),
