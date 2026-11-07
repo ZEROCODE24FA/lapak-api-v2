@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
 |--------------------------------------------------------------------------
 | Matriks otorisasi domain D4 Pembayaran dan Saldo.
@@ -7,6 +9,7 @@
 |--------------------------------------------------------------------------
 */
 return [
+    'POST api/v1/checkout/{checkout}/pembayaran' => '*',
     'GET api/v1/dompet' => ['penjual'],
     'GET api/v1/dompet/mutasi' => ['penjual'],
     'GET api/v1/buku-besar/dompet' => ['keuangan', 'auditor'],
