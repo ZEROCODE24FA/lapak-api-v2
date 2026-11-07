@@ -30,7 +30,7 @@ final class Balapan extends Command
             throw new \InvalidArgumentException("Skenario [{$nama}] tidak ditemukan.");
         }
 
-        return new $kelas;
+        return app($kelas);
     }
 
     private function jalankan(string $nama): bool
