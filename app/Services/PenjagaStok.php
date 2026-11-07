@@ -7,6 +7,8 @@ namespace App\Services;
 use App\Exceptions\ProdukTidakDapatDibeli;
 use App\Models\Produk;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use LogicException;
 use InvalidArgumentException;
 
 /**
@@ -23,16 +25,25 @@ final class PenjagaStok
      * @return Collection<int, Produk>
      */
     public function ambil(array $idProduk): Collection
-    {
-        // BELUM AMAN bila dua pembeli datang bersamaan: baris dibaca tanpa dikunci.
-        // Versi kontrak ini benar untuk satu pembeli pada satu waktu. Dikunci pada jendela B.
-        return Produk::query()
-            ->with('toko')
-            ->whereIn('id', $idProduk)
-            ->get()
-            ->keyBy('id');
+{
+    // Kunci baris hanya bertahan sampai transaksi selesai. Di luar transaksi, kunci dilepas
+    // begitu SELECT ini selesai dan tidak melindungi apa pun.
+    if (DB::transactionLevel() === 0) {
+        throw new LogicException('PenjagaStok::ambil() harus di dalam DB::transaction().');
     }
 
+    // lockForUpdate(): pembeli lain yang menginginkan baris yang sama MENUNGGU di sini sampai
+    // transaksi ini selesai, lalu membaca stok yang sudah berkurang.
+    // orderBy('id'): semua pembeli mengunci dengan urutan yang sama, sehingga tidak ada
+    // dua transaksi yang saling menunggu selamanya.
+    return Produk::query()
+        ->with('toko')
+        ->whereIn('id', $idProduk)
+        ->orderBy('id')
+        ->lockForUpdate()
+        ->get()
+        ->keyBy('id');
+}
     /**
      * @param  Produk  $produk  hasil ambil(), bukan hasil kueri lain
      *
