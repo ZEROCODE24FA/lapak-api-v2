@@ -76,3 +76,26 @@ ditulis. `PeranIzinSeeder` menyalinnya ke basis data. Tidak ada peran yang memeg
 - Permintaan yang gagal tidak meninggalkan catatan. Setelah sebabnya dibetulkan, kunci yang sama boleh dipakai lagi.
 - Kunci yang sama dengan badan yang berbeda dijawab 422 `LP-11`. Kunci berlaku per pengguna.
 - Catatan kunci dan seluruh perubahan data berada dalam satu transaksi basis data. Rute yang memasang `idempoten` karenanya tidak boleh memanggil layanan luar di dalam controller-nya.
+
+## Log audit (Sesi 5)
+
+Log audit mencatat tindakan yang mengubah uang, stok, atau kewenangan, ditambah percobaan masuk
+(LP-17). Hanya `PencatatAudit` yang menulisnya; daftar peristiwa hanya ada di `PeristiwaAudit`.
+
+### Kontrak bagi domain yang mencatat
+
+```php
+$pencatat->catat(PeristiwaAudit $peristiwa, ?Pengguna $pelaku = null, ?string $sasaran = null, array $rincian = []): LogAudit
+```
+
+- Dipanggil DI DALAM transaksi yang sama dengan tindakannya, dan sebagai langkah TERAKHIR.
+- `pelaku` null bila pelakunya sistem atau gerbang pembayaran.
+- `sasaran` memakai pengenal yang dikenal manusia: `pesanan:LPK-20261027-000412`, bukan `pesanan:17`.
+- `rincian` hanya berisi teks, bilangan bulat, boolean, null, dan larik. Pecahan ditolak.
+- Kunci `kata_sandi`, `kunci`, `hash_kunci`, `rahasia`, dan `tanda_tangan` ditolak di tingkat mana pun.
+- Nomor rekening dan data pribadi lain tidak dicatat.
+
+### Pintu baca (dikerjakan pada Langkah 9)
+
+`GET /audit` dan `GET /audit/rantai`, izin `audit.lihat`, sesi segar. Tidak ada pintu tulis di bawah
+`/audit`.
