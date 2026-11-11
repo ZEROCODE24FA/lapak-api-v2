@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Enums\NamaPeran;
 use App\Models\Pengguna;
 use App\Models\Sesi;
 use App\Services\PenerbitSesi;
@@ -46,5 +47,27 @@ abstract class TestCase extends BaseTestCase
         $this->app['auth']->forgetGuards();
 
         return parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+    }
+
+    /**
+     * Gabungan izin bawaan beberapa peran, urut abjad seperti PemeriksaIzin::daftar().
+     * Uji yang membandingkan daftar izin memakai ini, bukan menulis ulang daftarnya: menambah
+     * izin pada sebuah peran tidak boleh memaksa uji domain lain ikut disunting.
+     *
+     * @return list<string>
+     */
+    protected function izinGabungan(NamaPeran ...$peran): array
+    {
+        $nama = [];
+
+        foreach ($peran as $satu) {
+            foreach ($satu->izinBawaan() as $izin) {
+                $nama[$izin->value] = true;
+            }
+        }
+
+        ksort($nama);
+
+        return array_keys($nama);
     }
 }
