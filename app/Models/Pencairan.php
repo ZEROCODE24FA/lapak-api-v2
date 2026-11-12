@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\StatusPencairan;
+use Database\Factories\PencairanFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Pencairan extends Model
 {
-    /** @use HasFactory<\Database\Factories\PencairanFactory> */
+    /** @use HasFactory<PencairanFactory> */
     use HasFactory;
 
     protected $table = 'pencairan';
