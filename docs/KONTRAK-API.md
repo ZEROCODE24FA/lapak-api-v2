@@ -99,3 +99,12 @@ $pencatat->catat(PeristiwaAudit $peristiwa, ?Pengguna $pelaku = null, ?string $s
 
 `GET /audit` dan `GET /audit/rantai`, izin `audit.lihat`, sesi segar. Tidak ada pintu tulis di bawah
 `/audit`.
+
+## Pencairan Dana dan Webhook Terlambat (Sesi 5)
+
+- `GET /api/v1/dompet/pencairan` — Daftar pengajuan pencairan milik penjual (`pencairan.ajukan`).
+- `POST /api/v1/dompet/pencairan` — Mengajukan pencairan saldo minimal Rp 50.000 (`pencairan.ajukan`, wajib `sesi.segar`, batas laju transaksi, dan `Idempotency-Key`). Saldo langsung dipindahkan ke dompet penahan `pencairan`.
+- `GET /api/v1/keuangan/pencairan` — Daftar pengajuan pencairan untuk staf keuangan (`pencairan.setujui`, wajib `sesi.segar`).
+- `POST /api/v1/keuangan/pencairan/{kode}/setujui` — Menyetujui pencairan dan memindahkan dana dari `pencairan` ke `eksternal` (`pencairan.setujui`, wajib `sesi.segar`, `Idempotency-Key`, dan penyetuju harus berbeda dari pengaju).
+- `POST /api/v1/keuangan/pencairan/{kode}/tolak` — Menolak pencairan dan mengembalikan dana dari `pencairan` ke dompet penjual (`pencairan.setujui`, wajib `sesi.segar`, `Idempotency-Key`, dan penolak harus berbeda dari pengaju).
+- `POST /api/v1/webhook/pembayaran` — Bila tagihan sudah berstatus `kedaluwarsa` atau `dibatalkan`, pembayaran terlambat tetap dibukukan masuk ke `escrow` lalu langsung dikembalikan ke `eksternal`, status tagihan menjadi `dikembalikan`, dan gerbang dijawab `200` dengan `hasil: "dikembalikan"`.
