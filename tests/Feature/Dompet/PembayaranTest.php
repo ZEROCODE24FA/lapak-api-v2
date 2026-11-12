@@ -8,6 +8,7 @@ use App\Models\Checkout;
 use App\Models\Pembayaran;
 use App\Services\LayananPembayaran;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 
 uses(RefreshDatabase::class);
 
@@ -29,4 +30,30 @@ test('resource pembayaran mengubah model menjadi representasi API', function () 
     $array = (new PembayaranResource($pembayaran))->toArray(request());
 
     expect($array)->toHaveKeys(['kode', 'status', 'jumlah', 'batas_bayar_pada', 'lunas_pada']);
+});
+
+it('menandai tagihan menunggu menjadi dibatalkan oleh pembeli', function () {
+    $pembayaran = Pembayaran::factory()->create([
+        'status' => StatusPembayaran::Menunggu,
+    ]);
+
+    $hasil = DB::transaction(
+        fn () => app(LayananPembayaran::class)->tandaiDibatalkan($pembayaran->checkout),
+    );
+
+    expect($hasil)->toBeTrue()
+        ->and($pembayaran->refresh()->status)->toBe(StatusPembayaran::Dibatalkan);
+});
+
+it('mengembalikan false bila tagihan sudah tidak menunggu saat dibatalkan', function () {
+    $pembayaran = Pembayaran::factory()->create([
+        'status' => StatusPembayaran::Lunas,
+    ]);
+
+    $hasil = DB::transaction(
+        fn () => app(LayananPembayaran::class)->tandaiDibatalkan($pembayaran->checkout),
+    );
+
+    expect($hasil)->toBeFalse()
+        ->and($pembayaran->refresh()->status)->toBe(StatusPembayaran::Lunas);
 });

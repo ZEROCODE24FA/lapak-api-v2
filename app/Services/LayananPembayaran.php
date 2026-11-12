@@ -17,8 +17,8 @@ use Illuminate\Support\Str;
 
 /**
  * Satu-satunya pintu perubahan tabel pembayaran.
- * buat() dan tandaiKedaluwarsa() dipanggil dari dalam transaksi pemanggil; terima() membuka
- * GembokCheckout sendiri.
+ * buat(), tandaiKedaluwarsa(), dan tandaiDibatalkan() dipanggil dari dalam transaksi pemanggil;
+ * terima() membuka GembokCheckout sendiri.
  */
 final class LayananPembayaran
 {
@@ -69,6 +69,27 @@ final class LayananPembayaran
         }
 
         $pembayaran->forceFill(['status' => StatusPembayaran::Kedaluwarsa])->save();
+
+        return true;
+    }
+
+    /**
+     * Dipanggil saat pembeli membatalkan checkout yang belum dibayar, di dalam GembokCheckout.
+     *
+     * @return bool false bila tagihan sudah tidak menunggu, misalnya pembayarannya baru saja masuk
+     */
+    public function tandaiDibatalkan(Checkout $checkout): bool
+    {
+        $pembayaran = Pembayaran::query()
+            ->where('checkout_id', $checkout->id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        if ($pembayaran->status !== StatusPembayaran::Menunggu) {
+            return false;
+        }
+
+        $pembayaran->forceFill(['status' => StatusPembayaran::Dibatalkan])->save();
 
         return true;
     }

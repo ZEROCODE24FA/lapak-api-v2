@@ -9,4 +9,5 @@ enum StatusPembayaran: string
     case Menunggu = 'menunggu';
     case Lunas = 'lunas';
     case Kedaluwarsa = 'kedaluwarsa';
+    case Dibatalkan = 'dibatalkan';
 }
