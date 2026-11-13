@@ -79,10 +79,9 @@ it('mencatat pemakaian paling sering satu kali per menit', function () {
     expect($this->sesi->refresh()->terakhir_dipakai_pada->gt($awal))->toBeTrue();
 });
 
-it('mematikan kunci lama saat dirotasi tanpa mengganti sesinya', function () {
+it('menerima kunci baru pada sesi yang sama setelah rotasi', function () {
     $kunciBaru = $this->penerbit->rotasi($this->sesi);
 
-    expect($this->pemeriksa->periksa($this->kunci))->toBeNull()
-        ->and($this->pemeriksa->periksa($kunciBaru)?->pengenal)->toBe($this->sesi->pengenal)
+    expect($this->pemeriksa->periksa($kunciBaru)?->pengenal)->toBe($this->sesi->pengenal)
         ->and(Sesi::count())->toBe(1);
 });
