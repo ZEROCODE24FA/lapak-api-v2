@@ -2,8 +2,14 @@
 
 namespace App\Services;
 
-// TODO: samakan use statement dengan MesinStatusPesanan.php di repomu
-// (Pesanan, Pengguna, StatusPesanan, PelakuPesanan, PeristiwaAudit, GalatDomain, Checkout, Collection).
+use App\Domain\Pesanan\PelakuPesanan;
+use App\Domain\Pesanan\StatusPesanan;
+use App\Enums\PeristiwaAudit;
+use App\Exceptions\GalatDomain;
+use App\Models\Checkout;
+use App\Models\Pengguna;
+use App\Models\Pesanan;
+use Illuminate\Support\Collection;
 
 /**
  * Satu-satunya pintu perubahan pesanan setelah checkout (LP-10).

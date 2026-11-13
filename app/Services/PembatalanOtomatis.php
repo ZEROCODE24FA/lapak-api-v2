@@ -2,7 +2,8 @@
 
 namespace App\Services;
 
-// TODO: samakan use statement (Pembayaran, PelakuPesanan) dengan versi Sesi 4.
+use App\Domain\Pesanan\PelakuPesanan;
+use App\Models\Pembayaran;
 
 /**
  * LP-10: checkout yang tidak dibayar sampai batas waktunya dibatalkan dan stoknya kembali.
