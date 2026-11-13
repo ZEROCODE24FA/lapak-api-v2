@@ -1,29 +1,24 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Services;
 
 use App\Domain\Pesanan\PelakuPesanan;
-use App\Domain\Pesanan\StatusPesanan;
-use App\Models\Checkout;
 use App\Models\Pembayaran;
 
 /**
  * LP-10: checkout yang tidak dibayar sampai batas waktunya dibatalkan dan stoknya kembali.
  *
- * Urutan kunci tim: pesanan dulu, lalu produk urut nomor menaik (sama dengan checkout).
+ * Tanpa kelas ini, siapa pun dapat mengosongkan stok seluruh toko tanpa membayar sepeser pun:
+ * cukup checkout, lalu tidak pernah melunasinya.
+ *
+ * Sejak Sesi 5 kelas ini hanya memilih checkout mana yang lewat batas. Pembatalannya sendiri
+ * dikerjakan LayananPesanan, pintu yang sama dengan pembatalan oleh pembeli.
  */
 final class PembatalanOtomatis
 {
     public const ALASAN = 'Tidak dibayar sampai batas waktu';
 
-    public function __construct(
-        private readonly GembokCheckout $gembok,
-        private readonly LayananPembayaran $pembayaran,
-        private readonly MesinStatusPesanan $mesin,
-        private readonly PenjagaStok $stok,
-    ) {}
+    public function __construct(private readonly LayananPesanan $pesanan) {}
 
     /** @return int jumlah checkout yang dibatalkan */
     public function jalankan(): int
@@ -40,33 +35,8 @@ final class PembatalanOtomatis
 
     public function batalkan(int $idCheckout): bool
     {
-        return $this->gembok->dalam($idCheckout, function (Checkout $checkout): bool {
-            // Di bawah gembok, tagihan diperiksa ulang: pembayaran bisa masuk sesaat sebelumnya.
-            if (! $this->pembayaran->tandaiKedaluwarsa($checkout)) {
-                return false;
-            }
-
-            $kembali = [];
-
-            foreach ($checkout->pesanan()->with('butir')->orderBy('id')->get() as $pesanan) {
-                $this->mesin->pindahkan(
-                    $pesanan, StatusPesanan::Dibatalkan, PelakuPesanan::Sistem, self::ALASAN,
-                );
-
-                foreach ($pesanan->butir as $butir) {
-                    $kembali[$butir->produk_id] = ($kembali[$butir->produk_id] ?? 0)
-                        + $butir->kuantitas;
-                }
-            }
-
-            // Produk urut nomor menaik, sama dengan PenjagaStok::ambil() milik checkout.
-            ksort($kembali);
-
-            foreach ($kembali as $idProduk => $kuantitas) {
-                $this->stok->kembalikan($idProduk, $kuantitas);
-            }
-
-            return true;
-        });
+        return $this->pesanan->batalkanCheckout(
+            $idCheckout, PelakuPesanan::Sistem, null, self::ALASAN,
+        );
     }
 }
