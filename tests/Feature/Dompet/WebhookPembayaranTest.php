@@ -16,6 +16,7 @@ use Illuminate\Support\Str;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    config(['lapak.gateway.rahasia' => 'rahasia-uji-webhook']);
     $this->seed();
 });
 
