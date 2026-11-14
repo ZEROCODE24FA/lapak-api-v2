@@ -76,4 +76,14 @@ final class Pesanan extends Model
     {
         $kueri->where('pesanan.pembeli_id', $pembeli->id);
     }
+
+    /**
+     * Pintu penjual selalu berangkat dari scope ini. Nomor pesanan toko lain dijawab 404.
+     *
+     * @param  Builder<Pesanan>  $kueri
+     */
+    public function scopeMilikToko(Builder $kueri, Toko $toko): void
+    {
+        $kueri->where('pesanan.toko_id', $toko->id);
+    }
 }
