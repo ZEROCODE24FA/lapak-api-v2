@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 use App\Domain\Pesanan\StatusPesanan;
 use App\Enums\JenisDompet;
+use App\Enums\JenisMutasi;
 use App\Enums\StatusPembayaran;
 use App\Models\Checkout;
+use App\Models\LogAudit;
+use App\Models\MutasiSaldo;
 use App\Models\Pesanan;
 use App\Services\BukuBesar;
 use App\Services\LayananPembayaran;
@@ -40,8 +43,6 @@ it('menolak webhook tanpa tanda tangan atau tanda tangan salah', function () {
 it('melunasi tagihan dan menahan dana di escrow', function () {
     $checkout = Checkout::factory()->create(['total_rupiah' => 150000]);
 
-    // Solusi paling ampuh: Gunakan factory()->make() agar semua kolom wajib (pembeli, toko, dll) otomatis terisi,
-    // lalu timpa khusus bagian yang kita uji saja.
     $pesanan = Pesanan::factory()->make();
     $pesanan->forceFill([
         'nomor' => 'PSN-1',
@@ -84,4 +85,74 @@ it('menolak pembayaran dengan jumlah yang tidak cocok', function () {
     ])->assertStatus(422);
 
     expect($pembayaran->refresh()->status)->toBe(StatusPembayaran::Menunggu);
+});
+
+it('membukukan lalu mengembalikan uang yang tiba setelah tagihan ditutup', function (
+    StatusPembayaran $ditutup,
+) {
+    $checkout = Checkout::factory()->create(['total_rupiah' => 150000]);
+
+    $pesanan = Pesanan::factory()->make();
+    $pesanan->forceFill([
+        'nomor' => 'PSN-BATAL-1',
+        'total_rupiah' => 150000,
+        'status' => StatusPesanan::Dibatalkan,
+    ]);
+    $checkout->pesanan()->save($pesanan);
+
+    $pembayaran = app(LayananPembayaran::class)->buat($checkout);
+    $pembayaran->forceFill(['status' => $ditutup])->save();
+
+    $buku = app(BukuBesar::class);
+    $escrowAwal = $buku->dompetSistem(JenisDompet::Escrow)->saldo_rupiah;
+    $eksternalAwal = $buku->dompetSistem(JenisDompet::Eksternal)->saldo_rupiah;
+    $statusPesanan = $checkout->pesanan()->pluck('status', 'nomor')->all();
+
+    panggilWebhook([
+        'id_peristiwa' => 'evt-terlambat-1',
+        'kode_pembayaran' => $pembayaran->kode,
+        'jumlah_rupiah' => 150000,
+    ])->assertOk()->assertJsonPath('data.hasil', 'dikembalikan');
+
+    $mutasi = MutasiSaldo::query()
+        ->where('rujukan', $pembayaran->kode)
+        ->orderBy('id')
+        ->get();
+
+    expect($pembayaran->refresh()->status)->toBe(StatusPembayaran::Dikembalikan)
+        ->and($mutasi->pluck('jenis')->unique()->values()->all())
+        ->toBe([JenisMutasi::DanaMasuk, JenisMutasi::Pengembalian])
+        ->and($mutasi)->toHaveCount(4)
+        ->and($mutasi->pluck('rujukan')->unique()->all())->toBe([$pembayaran->kode])
+        ->and($buku->dompetSistem(JenisDompet::Escrow)->saldo_rupiah)->toBe($escrowAwal)
+        ->and($buku->dompetSistem(JenisDompet::Eksternal)->saldo_rupiah)->toBe($eksternalAwal)
+        ->and($checkout->pesanan()->pluck('status', 'nomor')->all())->toBe($statusPesanan);
+
+    $jejak = LogAudit::query()
+        ->where('peristiwa', 'pembayaran.dikembalikan')
+        ->sole();
+
+    expect($jejak->sasaran)->toBe("pembayaran: {$pembayaran->kode}")
+        ->and($jejak->rincian['status_tagihan'])->toBe($ditutup->value);
+})->with([
+    'kedaluwarsa' => [StatusPembayaran::Kedaluwarsa],
+    'dibatalkan pembeli' => [StatusPembayaran::Dibatalkan],
+]);
+
+it('mengembalikan satu kali walau kabar terlambat itu dikirim ulang', function () {
+    $checkout = Checkout::factory()->create(['total_rupiah' => 150000]);
+    $pembayaran = app(LayananPembayaran::class)->buat($checkout);
+    $pembayaran->forceFill(['status' => StatusPembayaran::Kedaluwarsa])->save();
+
+    $data = [
+        'id_peristiwa' => 'evt-terlambat-ulang',
+        'kode_pembayaran' => $pembayaran->kode,
+        'jumlah_rupiah' => 150000,
+    ];
+
+    panggilWebhook($data)->assertOk()->assertJsonPath('data.hasil', 'dikembalikan');
+    panggilWebhook($data)->assertOk()->assertJsonPath('data.hasil', 'sudah_dikembalikan');
+
+    expect(MutasiSaldo::query()->where('rujukan', $pembayaran->kode)->count())->toBe(4)
+        ->and(LogAudit::query()->where('peristiwa', 'pembayaran.dikembalikan')->count())->toBe(1);
 });
