@@ -73,8 +73,8 @@ final class PencairanGanda implements SkenarioBalapan
     }
 
     /**
-     * @param array<string, mixed> $konteks
-     * @param list<string> $hasil
+     * @param  array<string, mixed>  $konteks
+     * @param  list<string>  $hasil
      * @return list<string>
      */
     public function periksa(array $konteks, array $hasil): array

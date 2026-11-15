@@ -14,7 +14,6 @@ use App\Enums\StatusPembayaran;
 use App\Exceptions\GalatDomain;
 use App\Models\Checkout;
 use App\Models\Pembayaran;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
