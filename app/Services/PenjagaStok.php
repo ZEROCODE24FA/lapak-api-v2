@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\PeristiwaAudit;
 use App\Exceptions\PenyesuaianStokDitolak;
 use App\Exceptions\ProdukTidakDapatDibeli;
+use App\Models\Pengguna;
 use App\Models\Produk;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +22,10 @@ use LogicException;
 final class PenjagaStok
 {
     public const MAKSIMUM = 100_000;
+
+    public function __construct(
+        private readonly PencatatAudit $audit,
+    ) {}
 
     /**
      * Produk yang akan dibeli, beserta tokonya, berkunci nomor produk.
@@ -84,31 +90,38 @@ final class PenjagaStok
      *
      * @throws PenyesuaianStokDitolak 409 LP-4 bila hasilnya negatif atau melewati batas
      */
-    public function sesuaikan(int $idProduk, int $selisih): Produk
+    public function sesuaikan(int $idProduk, int $selisih, ?Pengguna $pelaku = null): Produk
     {
         if ($selisih === 0) {
             throw new InvalidArgumentException('Selisih tidak boleh nol.');
         }
 
-        return DB::transaction(function () use ($idProduk, $selisih): Produk {
+        return DB::transaction(function () use ($idProduk, $selisih, $pelaku): Produk {
             // Baris yang sama dengan yang dikunci ambil(): penjual dan pembeli saling menunggu.
             $produk = Produk::query()->lockForUpdate()->findOrFail($idProduk);
-            $baru = $produk->stok + $selisih;
+            $sebelum = $produk->stok;
+            $baru = $sebelum + $selisih;
 
             if ($baru < 0) {
                 throw PenyesuaianStokDitolak::akanNegatif(
-                    $produk->id, $produk->nama, $produk->stok, $selisih,
+                    $produk->id, $produk->nama, $sebelum, $selisih,
                 );
             }
 
             if ($baru > self::MAKSIMUM) {
                 throw PenyesuaianStokDitolak::melewatiBatas(
-                    $produk->id, $produk->nama, $produk->stok, self::MAKSIMUM,
+                    $produk->id, $produk->nama, $sebelum, self::MAKSIMUM,
                 );
             }
 
             $produk->stok = $baru;
             $produk->save();
+
+            $this->audit->catat(PeristiwaAudit::StokDisesuaikan, $pelaku, "produk:{$produk->id}", [
+                'sebelum' => $sebelum,
+                'selisih' => $selisih,
+                'sesudah' => $baru,
+            ]);
 
             return $produk;
         });

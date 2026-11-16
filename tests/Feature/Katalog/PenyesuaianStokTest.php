@@ -1,6 +1,8 @@
 <?php
 
+use App\Enums\PeristiwaAudit;
 use App\Models\KunciIdempotensi;
+use App\Models\LogAudit;
 use App\Models\Pengguna;
 use App\Models\Produk;
 use App\Models\Toko;
@@ -26,6 +28,17 @@ it('menambah dan mengurangi stok dengan selisih', function () {
     ($this->sesuaikan)(-12, 'koreksi-kain-0001')->assertOk()->assertJsonPath('data.stok', 3);
 
     expect($this->kain->refresh()->stok)->toBe(3);
+
+    $log = LogAudit::where('peristiwa', PeristiwaAudit::StokDisesuaikan->value)->get();
+    expect($log)->toHaveCount(2);
+    expect($log[0])
+        ->pelaku_id->toBe($this->sri->id)
+        ->sasaran->toBe("produk:{$this->kain->id}")
+        ->rincian->toMatchArray(['sebelum' => 10, 'selisih' => 5, 'sesudah' => 15]);
+    expect($log[1])
+        ->pelaku_id->toBe($this->sri->id)
+        ->sasaran->toBe("produk:{$this->kain->id}")
+        ->rincian->toMatchArray(['sebelum' => 15, 'selisih' => -12, 'sesudah' => 3]);
 });
 
 it('menghitung dari stok terkini, bukan dari angka yang pernah dibaca', function () {
@@ -49,7 +62,8 @@ it('menolak pengurangan yang membuat stok negatif dengan 409 (LP-4)', function (
         ->assertJsonPath('galat.rincian.stok_sekarang', 10);
 
     expect($this->kain->refresh()->stok)->toBe(10)
-        ->and(KunciIdempotensi::count())->toBe(0);
+        ->and(KunciIdempotensi::count())->toBe(0)
+        ->and(LogAudit::where('peristiwa', PeristiwaAudit::StokDisesuaikan->value)->count())->toBe(0);
 });
 
 it('mewajibkan Idempotency-Key dan hanya menambah satu kali saat diulang (LP-11)', function () {
