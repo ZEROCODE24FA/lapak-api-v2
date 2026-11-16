@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Enums\PeristiwaAudit;
 use App\Exceptions\KredensialSalah;
 use App\Http\Requests\KonfirmasiSandiRequest;
 use App\Http\Resources\PenggunaResource;
@@ -11,13 +12,18 @@ use App\Http\Resources\SesiResource;
 use App\Models\Sesi;
 use App\Services\PemeriksaIzin;
 use App\Services\PemeriksaKataSandi;
+use App\Services\PencatatAudit;
 use App\Services\PenerbitSesi;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 final class SesiController extends Controller
 {
-    public function __construct(private readonly PenerbitSesi $penerbit) {}
+    public function __construct(
+        private readonly PenerbitSesi $penerbit,
+        private readonly PencatatAudit $audit,
+    ) {}
 
     /**
      * GET /saya: siapa saya, apa yang boleh saya lakukan, dan lewat sesi yang mana.
@@ -49,7 +55,7 @@ final class SesiController extends Controller
     /** POST /keluar: mencabut sesi yang sedang dipakai. Perangkat lain tidak terpengaruh. */
     public function keluar(Request $request): JsonResponse
     {
-        $this->penerbit->cabut(Sesi::dariPermintaan($request));
+        $this->cabutBerjejak($request, Sesi::dariPermintaan($request), 'keluar');
 
         return $this->sukses();
     }
@@ -84,8 +90,25 @@ final class SesiController extends Controller
             ->where('pengenal', $pengenal)
             ->firstOrFail();
 
-        $this->penerbit->cabut($sesi);
+        $this->cabutBerjejak($request, $sesi, 'perangkat');
 
         return $this->sukses();
+    }
+
+    /**
+     * Pencabutan dan jejaknya satu transaksi: sesi yang dicabut tanpa jejak, atau jejak tanpa
+     * pencabutan, sama-sama bohong (LP-17).
+     */
+    private function cabutBerjejak(Request $request, Sesi $sesi, string $cara): void
+    {
+        $pelaku = $request->user();
+
+        DB::transaction(function () use ($pelaku, $sesi, $cara): void {
+            $this->penerbit->cabut($sesi);
+
+            $this->audit->catat(PeristiwaAudit::SesiDicabut, $pelaku, "sesi:{$sesi->pengenal}", [
+                'cara' => $cara,
+            ]);
+        });
     }
 }
