@@ -82,6 +82,58 @@ ditulis. `PeranIzinSeeder` menyalinnya ke basis data. Tidak ada peran yang memeg
 Log audit mencatat tindakan yang mengubah uang, stok, atau kewenangan, ditambah percobaan masuk
 (LP-17). Hanya `PencatatAudit` yang menulisnya; daftar peristiwa hanya ada di `PeristiwaAudit`.
 
+## Log audit (LP-17): pintu auditor
+
+Log audit hanya dapat dibaca lewat API. Tidak ada rute yang menulis: log bertambah lewat tindakan
+yang dicatatnya, tidak pernah lewat pintu ini.
+
+Syarat kedua rute: izin `audit.lihat` (hanya peran auditor; staf keuangan dan admin ditolak) dan
+sesi segar (LP-15).
+
+| Metode dan alamat | Izin | Keterangan |
+|---|---|---|
+| `GET /api/v1/audit` | `audit.lihat` | Daftar jejak, terbaru lebih dulu. Dapat disaring dengan `peristiwa`, `sasaran`, dan `pelaku_id`; halaman lewat `halaman`. |
+| `GET /api/v1/audit/rantai` | `audit.lihat` | Panjang dan hash ujung rantai saat ini, beserta jangkarnya. |
+
+Satu jejak pada `GET /audit`:
+
+```json
+{
+  "id": 24,
+  "peristiwa": "masuk.gagal",
+  "pelaku_id": null,
+  "sasaran": "pengguna:8",
+  "rincian": { "alasan": "uji_balapan" },
+  "dicatat_pada": "2026-11-16T03:45:00+00:00",
+  "hash": "ca694b92…",
+  "hash_sebelumnya": "e0b1…"
+}
+```
+
+`GET /audit/rantai`:
+
+```json
+{
+  "data": {
+    "jumlah": 24,
+    "hash_terakhir": "ca694b92…",
+    "jangkar": "24:ca694b92…"
+  }
+}
+```
+
+Jangkar berbentuk `<jumlah>:<hash 64 huruf>`. Simpan jangkar di luar basis data, misalnya pada
+berita acara rilis. Pemeriksaan penuh dijalankan lewat
+`php artisan lapak:verifikasi-audit [--jangkar=<jumlah>:<hash>]` dan terjadwal setiap pukul 03:45.
+Rantai yang dihitung ulang seluruhnya hanya ketahuan bila jangkar lama diberikan.
+
+| Status | Kode | Sebab |
+|---|---|---|
+| 401 | | Belum masuk |
+| 403 | `DITOLAK` | Tidak memegang izin `audit.lihat` |
+| 403 | `LP-15` | Sesi tidak segar |
+| 422 | | Saringan tidak sah |
+
 ### Kontrak bagi domain yang mencatat
 
 ```php

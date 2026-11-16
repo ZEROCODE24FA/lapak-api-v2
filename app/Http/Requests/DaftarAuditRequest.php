@@ -18,8 +18,8 @@ final class DaftarAuditRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'peristiwa' => ['sometimes', 'string', 'max:100'],
-            'sasaran' => ['sometimes', 'string', 'max:191'],
+            'peristiwa' => ['sometimes', 'string', 'max:60'],
+            'sasaran' => ['sometimes', 'string', 'max:80'],
             'pelaku_id' => ['sometimes', 'integer', 'min:1'],
             'halaman' => ['sometimes', 'integer', 'min:1'],
         ];
