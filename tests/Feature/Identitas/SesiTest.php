@@ -59,6 +59,7 @@ it('mencabut perangkat lain hanya dari sesi segar (LP-15)', function () {
 
     $this->sebagai($this->sri)->deleteJson('/api/v1/sesi/'.$ponsel->pengenal)->assertOk();
     $this->denganKunci($kunciPonsel)->getJson('/api/v1/saya')->assertUnauthorized();
+    expect(LogAudit::query()->where('peristiwa', 'sesi.dicabut')->count())->toBe(1);
 });
 
 it('menjawab 404 untuk sesi milik orang lain dan membiarkannya tetap berlaku', function () {
@@ -142,4 +143,17 @@ it('tidak menganggap kunci acak sebagai kunci lama', function () {
     $this->denganKunci($kunciBaru)->getJson('/api/v1/saya')->assertOk();
 
     expect(LogAudit::query()->count())->toBe(0);
+});
+
+it('mencatat pencabutan sesi pada log audit (LP-17)', function () {
+    [$sesi, $kunci] = ($this->terbit)($this->sri, 'Laptop');
+
+    $this->denganKunci($kunci)->postJson('/api/v1/keluar')->assertOk();
+
+    $jejak = LogAudit::query()->where('peristiwa', 'sesi.dicabut')->get();
+
+    expect($jejak)->toHaveCount(1)
+        ->and($jejak[0]->pelaku_id)->toBe($this->sri->id)
+        ->and($jejak[0]->sasaran)->toBe("sesi:{$sesi->pengenal}")
+        ->and($jejak[0]->rincian)->toEqual(['cara' => 'keluar']);
 });
