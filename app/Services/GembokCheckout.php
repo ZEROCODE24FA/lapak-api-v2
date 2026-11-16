@@ -31,6 +31,6 @@ final class GembokCheckout
             $checkout = Checkout::query()->lockForUpdate()->findOrFail($idCheckout);
 
             return $kerja($checkout);
-        });
+        }, attempts: 5);
     }
 }
