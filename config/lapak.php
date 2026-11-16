@@ -59,4 +59,8 @@ return [
         'masuk_per_ip' => 20,
         'konfirmasi' => 5,
     ],
+
+    'idempotensi' => [
+        'simpan_hari' => 7,
+    ],
 ];
