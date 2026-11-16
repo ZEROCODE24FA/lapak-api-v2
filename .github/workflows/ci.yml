@@ -87,6 +87,10 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
+      # Seeder memberi peran lewat PengelolaPeran, maka log audit sudah berisi sejak awal.
+      - name: Rantai log audit utuh
+        run: php artisan lapak:verifikasi-audit
+
       - name: Pengujian pada MySQL
         run: ./vendor/bin/pest --ci
 
@@ -96,6 +100,11 @@ jobs:
 
       - name: Uji balapan
         run: php artisan lapak:balapan --semua
+
+      # Skenario balapan menulis puluhan jejak dari proses yang berbeda pada detik yang sama.
+      # Bila kepala rantai tidak dikunci dengan benar, di sinilah rantainya bercabang atau putus.
+      - name: Rantai log audit utuh setelah balapan
+        run: php artisan lapak:verifikasi-audit
 
       - name: Buku besar seimbang setelah balapan
         run: php artisan lapak:periksa-buku
