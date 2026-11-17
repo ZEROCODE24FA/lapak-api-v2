@@ -79,8 +79,16 @@ Lima PR berangkat dari `main` yang sama setelah A3 masuk. Tenggat merge: H+4.
 
 ## Temuan kandidat
 
-(diisi pada Langkah 11)
+1. **Jejak audit penyesuaian stok (`v1.0.0-rc.1` -> `v1.0.0-rc.2`):** Perubahan stok manual melalui pintu penjual belum mencatat peristiwa `stok.disesuaikan` ke log audit; telah diperbaiki sebelum rilis final.
+2. **Jejak pencabutan sesi & kelonggaran validasi input (`v1.0.0-rc.2`):** Pencabutan sesi telah ditambahkan ke pencatat audit (`sesi.dicabut`), sedangkan pembatasan panjang minimal alasan pembatalan pesanan dan penyaringan daftar peristiwa pada parameter kueri audit dicatat sebagai perbaikan lanjutan pasca-kandidat.
 
 ## Batasan yang diketahui
 
-(diisi pada Langkah 13)
+1. Pelunasan pembayaran menggunakan perintah simulasi dan *webhook* lokal, belum terhubung ke gerbang pembayaran (*payment gateway*) produksi.
+2. Persetujuan pencairan dana bersifat administratif pada sistem, belum terintegrasi transfer bank otomatis (*disbursement API*).
+3. Tugas penyelesaian pesanan otomatis dan pemangkasan kunci idempotensi bergantung pada penjadwal tugas (*cron*) server.
+4. Jangkar verifikasi rantai audit masih dicatat dan disimpan secara eksternal oleh pengelola server.
+5. Bukti pengiriman pesanan disimpan sebagai metadata nomor resi teks, belum mendukung unggahan berkas biner ke penyimpanan objek.
+6. Tarif komisi platform bersifat tunggal sebesar 5% dari subtotal produk, belum mendukung skema komisi per kategori atau per toko.
+7. Alur pengembalian dana (*refund*) hanya berlaku untuk pembatalan sebelum pengiriman dan pembayaran kedaluwarsa, belum mencakup retur barang pasca-terima.
+8. Notifikasi transaksi dan keamanan sesi tercatat pada basis data/log aplikasi, belum terhubung ke layanan pengiriman surel (SMTP) atau *push notification*.

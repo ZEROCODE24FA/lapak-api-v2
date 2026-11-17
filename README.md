@@ -9,3 +9,15 @@ Anggota Kelompok:
 4. Angelo George Vicente(ZEROCODE24FA) V3425004 
 5. Ahmad Faiz Fathurrahman(Moshcanour) V3425020
 6. Bayu Pamungkas(bayubp203) V3425051
+
+---
+
+## Cara Memasang
+
+1. **Prasyarat:** PHP 8.3+, Composer, dan MySQL 8.0+ (atau SQLite untuk pengujian cepat).
+2. **Instalasi dependensi & konfigurasi:**
+   ```bash
+   composer install
+   cp .env.example .env
+   php artisan key:generate
+
