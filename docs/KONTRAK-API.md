@@ -160,3 +160,14 @@ $pencatat->catat(PeristiwaAudit $peristiwa, ?Pengguna $pelaku = null, ?string $s
 - `POST /api/v1/keuangan/pencairan/{kode}/setujui` — Menyetujui pencairan dan memindahkan dana dari `pencairan` ke `eksternal` (`pencairan.setujui`, wajib `sesi.segar`, `Idempotency-Key`, dan penyetuju harus berbeda dari pengaju).
 - `POST /api/v1/keuangan/pencairan/{kode}/tolak` — Menolak pencairan dan mengembalikan dana dari `pencairan` ke dompet penjual (`pencairan.setujui`, wajib `sesi.segar`, `Idempotency-Key`, dan penolak harus berbeda dari pengaju).
 - `POST /api/v1/webhook/pembayaran` — Bila tagihan sudah berstatus `kedaluwarsa` atau `dibatalkan`, pembayaran terlambat tetap dibukukan masuk ke `escrow` lalu langsung dikembalikan ke `eksternal`, status tagihan menjadi `dikembalikan`, dan gerbang dijawab `200` dengan `hasil: "dikembalikan"`.
+---
+
+## Tabel Izin Tiap Peran
+
+| Peran | Izin Utama | Pintu API yang Dapat Diakses | Keterangan |
+| :--- | :--- | :--- | :--- |
+| **Pembeli** | *(kepemilikan objek)* | `/keranjang/*`, `/checkout`, `/pesanan/*`, `/alamat/*` | Hanya dapat melihat, membayar, menerima, dan membatalkan pesanan miliknya sendiri. |
+| **Penjual** | `produk.kelola`, `stok.sesuaikan`, `pesanan.proses`, `pencairan.ajukan` | `/toko-saya/produk/*`, `/toko-saya/pesanan/*`, `/dompet/*` | Hanya dapat memproses pesanan milik tokonya dan mengajukan pencairan dari saldo dompet sendiri. |
+| **Keuangan** | `pencairan.setujui` | `/keuangan/pencairan`, `/keuangan/pencairan/{kode}/setujui`, `/keuangan/pencairan/{kode}/tolak` | Mewajibkan konfirmasi ulang kata sandi (`LP-15`) sebelum menyetujui atau menolak pencairan. |
+| **Auditor** | `audit.baca` | `/audit`, `/audit/rantai` | Akses baca-saja (*read-only*) terhadap log audit berantai hash; wajib konfirmasi ulang kata sandi (`LP-15`). |
+| **Admin / Moderator** | `toko.moderasi` | `/admin/toko/{slug}/tangguhkan`, `/admin/toko/{slug}/aktifkan` | Menangguhkan atau mengaktifkan kembali toko disertai alasan moderasi berjejak. |
